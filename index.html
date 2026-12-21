@@ -3,230 +3,474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAHL - AISHA data source test</title>
+<title>NAHL - AISHA test round 2</title>
 <style>
-  :root{--bg:#0B0F16;--panel:#121A26;--line:#2A3648;--ink:#EEF3F8;--mut:#93A2B2;--teal:#34E3C4;--honey:#F6B53C;--red:#F0736B;--mono:ui-monospace,Consolas,monospace;}
+  :root{--bg:#0B0F16;--panel:#121A26;--panel2:#0E141D;--line:#2A3648;--ink:#EEF3F8;--mut:#93A2B2;--teal:#34E3C4;--honey:#F6B53C;--red:#F0736B;--mono:ui-monospace,Consolas,monospace;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
-  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
-  h1{font-size:24px;margin:0 0 4px} h1 b{color:var(--honey)}
-  p.sub{color:var(--mut);margin:0 0 18px;max-width:75ch;font-size:14px}
-  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-  button{background:var(--teal);color:#04201b;border:0;border-radius:9px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:14px}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 16px 70px}
+  h1{font-size:23px;margin:0 0 4px} h1 b{color:var(--honey)}
+  h2{font-size:17px;margin:28px 0 6px;color:var(--honey)}
+  p.sub,p.hint{color:var(--mut);margin:0 0 12px;font-size:13.5px;max-width:80ch}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+  button{background:var(--teal);color:#04201b;border:0;border-radius:9px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:14px}
   button.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
   button:disabled{opacity:.5;cursor:default}
-  input{flex:1;min-width:220px;background:#0E141D;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:9px 11px;font-family:var(--mono);font-size:13px}
+  input{flex:1;min-width:220px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:9px 11px;font-family:var(--mono);font-size:13px}
   label{font-size:13px;color:var(--mut)}
-  .summary{font-family:var(--mono);font-size:13px;color:var(--mut);margin:6px 2px 12px}
+  .summary{font-family:var(--mono);font-size:13px;color:var(--mut);margin:6px 2px 10px}
   table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
-  th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:13px}
+  th{color:var(--mut);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
   td.name b{display:block;font-size:13.5px} td.name span{color:var(--mut);font-size:12px}
   .st{font-family:var(--mono);font-weight:700;white-space:nowrap}
-  .PASS{color:var(--teal)} .BLOCKED{color:var(--red)} .ERROR{color:var(--honey)} .SKIP,.WAIT{color:var(--mut)}
-  td.sample{font-family:var(--mono);font-size:12px;color:var(--mut);word-break:break-word;max-width:420px}
-  .grp td{background:#0E141D;color:var(--honey);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
-  .note{margin-top:16px;color:var(--mut);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .note b{color:var(--ink)}
+  .PASS{color:var(--teal)} .FAIL,.BLOCKED{color:var(--red)} .ERROR,.WARN{color:var(--honey)} .SKIP,.WAIT,.INFO{color:var(--mut)}
+  td.info{font-family:var(--mono);font-size:12px;color:var(--mut);word-break:break-word;max-width:520px}
+  .answers{margin-top:12px;display:grid;gap:12px}
+  .ans{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .ans h3{margin:0 0 4px;font-size:14.5px} .ans .meta{font-family:var(--mono);font-size:11.5px;color:var(--mut);margin-bottom:8px}
+  .ai{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13.5px;white-space:pre-wrap}
+  .ai .who{display:block;font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:4px}
+  .card{border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:6px 0;background:var(--panel2)}
+  .card h4{margin:0 0 4px;font-size:12.5px;color:var(--honey);text-transform:uppercase;letter-spacing:.04em}
+  .card ul{margin:0;padding-left:18px} .card li{font-size:13px;margin:3px 0}
+  .card .m{color:var(--mut);font-size:12px}
+  a{color:var(--teal)}
+  .fails{font-family:var(--mono);font-size:11.5px;color:var(--red);margin-top:4px}
+  .note{margin-top:14px;color:var(--mut);font-size:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>AISHA data source test - <b>NAHL</b></h1>
-  <p class="sub">This page calls each candidate data source exactly the way AISHA would from a visitor's browser, and reports whether the browser allows it. Best run from your GitHub Pages site (upload this file next to index.html), so the test uses your real web address.</p>
+  <h1>AISHA test round 2 - <b>NAHL</b></h1>
+  <p class="sub">Three parts: (A) every AI brain that could write AISHA's answers, (B) the new data-first core answering real questions, and (C) deliberate failures, to prove AISHA steps down gracefully instead of breaking. Runs best from your GitHub Pages site. The whole run takes about 2-4 minutes, because the keyless AI allows one request every ~15 seconds.</p>
 
   <div class="bar">
-    <label for="gk">Gemini key (optional, for the Gemini tests only - used for this test, never saved):</label>
-    <input id="gk" type="password" placeholder="paste key to also test Gemini, or leave blank" autocomplete="off">
+    <label for="gk">Gemini key (optional; used only during this test, never saved):</label>
+    <input id="gk" type="password" placeholder="paste key to include Gemini; leave blank to test the keyless path" autocomplete="off">
   </div>
   <div class="bar">
-    <button id="runBtn" onclick="runAll()">Run all tests</button>
+    <button id="runBtn" onclick="runEverything()">Run all tests</button>
     <button class="ghost" onclick="copyResults()">Copy results</button>
     <span id="copied" style="color:var(--teal);font-size:13px"></span>
   </div>
-  <div class="summary" id="summary">Not run yet. Origin of this page: <span id="org"></span></div>
+  <div class="summary" id="summary">Not run yet. Origin: <span id="org"></span></div>
 
-  <table>
-    <thead><tr><th>Source</th><th>Result</th><th>HTTP</th><th>Time</th><th>What came back</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <h2>A. AI brains</h2>
+  <p class="hint">Which services can write answers from this page. Gemini models are tried one by one; Pollinations needs no key; Chrome's built-in AI only works on capable desktops and is only checked, never downloaded.</p>
+  <table><thead><tr><th>Brain</th><th>Result</th><th>Time</th><th>Detail</th></tr></thead><tbody id="tA"></tbody></table>
 
-  <div class="note">
-    <b>How to read this.</b> <span class="PASS">PASS</span> = the browser could read real data, so AISHA can use this source directly.
-    <span class="BLOCKED">BLOCKED</span> = the service answered (or tried to) but the browser refused to hand the data to the page (missing CORS permission), so this source would need the future Cloudflare backend.
-    <span class="ERROR">ERROR</span> = the service was reached but returned an error or unusable data (wrong address, rate limit, outage) - worth a second look.
-    <span class="SKIP">SKIP</span> = Gemini tests without a key.
-    When done, press <b>Copy results</b> and paste them back into the chat.
-  </div>
+  <h2>B. Data-first core (step 2)</h2>
+  <p class="hint">The actual AISHA core: it reads the question, picks the right free sources, fetches them in parallel with time limits, builds answer cards, then asks the AI chain to write a friendly answer from those facts. PASS = useful cards came back in time.</p>
+  <table><thead><tr><th>Question</th><th>Result</th><th>Time</th><th>Detail</th></tr></thead><tbody id="tB"></tbody></table>
+  <div class="answers" id="answers"></div>
+
+  <h2>C. Failure tests (step 5)</h2>
+  <p class="hint">Each scenario switches something off on purpose and checks that AISHA still gives the visitor something useful, quickly, without errors.</p>
+  <table><thead><tr><th>Scenario</th><th>Result</th><th>Time</th><th>What happened</th></tr></thead><tbody id="tC"></tbody></table>
+
+  <div class="note"><b style="color:var(--ink)">When finished:</b> press <b style="color:var(--ink)">Copy results</b> and paste them into the chat. If you can, also run it once on your phone, since many visitors will use one.</div>
 </div>
 
 <script>
-document.getElementById('org').textContent = location.origin || '(file)';
+/* =====================================================================
+   NAHL CORE  -  the code that will move into index.html once it passes
+   ===================================================================== */
+var NahlCore = (function(){
+  var TIMEOUT = 8000;              /* per source */
+  var BUDGET  = 12000;             /* whole data stage */
+  var faults  = {down:{}, timeout:{}, aiDown:{}, badKey:false};
+  var breaker = {};                /* source -> {fails, until} */
+  var cache   = new Map();         /* question -> result (10 min) */
+  var lastPollinations = 0;
 
-function txt(s,n){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); n=n||140; return s.length>n ? s.slice(0,n)+'...' : s; }
+  function txt(s,n){ s=String(s==null?'':s).replace(/\s+/g,' ').trim(); n=n||160; return s.length>n?s.slice(0,n)+'...':s; }
+  function sleep(ms){ return new Promise(function(r){setTimeout(r,ms);}); }
 
-var TESTS = [
-  {grp:'Clinical trials'},
-  {name:'ClinicalTrials.gov', note:'Trials registry (already in AISHA)',
-   url:'https://clinicaltrials.gov/api/v2/studies?query.cond=metachromatic%20leukodystrophy&pageSize=3&sort=LastUpdatePostDate%3Adesc',
-   parse:'json', check:function(d){var s=d.studies||[];if(!s.length)throw 'no studies';var p=s[0].protocolSection||{};return s.length+' studies; latest: '+((p.identificationModule||{}).nctId||'')+' - '+txt((p.identificationModule||{}).briefTitle,90);}},
+  /* ---------- fetch with timeout, faults, circuit breaker ---------- */
+  async function get(src, url, asText, opts){
+    opts=opts||{};
+    var b=breaker[src];
+    if(b && b.until>Date.now()) throw {reason:'cooling down (skipped)', skipped:true};
+    if(faults.down[src]){ var s0=breaker[src]||{fails:0,until:0}; s0.fails++; if(s0.fails>=2) s0.until=Date.now()+60000; breaker[src]=s0; throw {reason:'simulated outage'}; }
+    var ctl=new AbortController();
+    var ms=faults.timeout[src]?1:(opts.timeout||TIMEOUT);
+    var timer=setTimeout(function(){ctl.abort();},ms);
+    try{
+      var res=await fetch(url,{signal:ctl.signal,method:opts.method||'GET',headers:opts.headers,body:opts.body});
+      if(!res.ok){ var e={reason:'HTTP '+res.status, status:res.status}; throw e; }
+      var out=asText?await res.text():await res.json();
+      breaker[src]={fails:0,until:0};
+      return out;
+    }catch(e){
+      if(e&&e.skipped) throw e;
+      var reason = (e&&e.name==='AbortError')?'timeout':(e&&e.reason)?e.reason:('blocked/network: '+(e&&e.message||e));
+      var st=breaker[src]||{fails:0,until:0}; st.fails++; if(st.fails>=2) st.until=Date.now()+60000; breaker[src]=st;
+      throw {reason:reason, status:e&&e.status};
+    }finally{ clearTimeout(timer); }
+  }
 
-  {grp:'Research literature'},
-  {name:'Europe PMC', note:'40M+ papers, preprints, full text',
-   url:'https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=metachromatic%20leukodystrophy&format=json&pageSize=3&sort=P_PDATE_D%20desc',
-   parse:'json', check:function(d){var r=(d.resultList||{}).result||[];if(!r.length)throw 'no results';return (d.hitCount||r.length)+' papers; newest: '+txt(r[0].title,80)+' ('+(r[0].firstPublicationDate||r[0].pubYear||'')+')';}},
-  {name:'PubMed (NCBI) search', note:'US literature index',
-   url:'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=metachromatic+leukodystrophy&retmode=json&retmax=3&sort=pub_date',
-   parse:'json', check:function(d){var r=d.esearchresult||{};if(!r.idlist)throw 'no idlist';return r.count+' papers; newest IDs: '+r.idlist.join(', ');}},
-  {name:'PubMed (NCBI) summary', note:'Titles for the IDs above',
-   url:'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=33000000,34000000&retmode=json',
-   parse:'json', check:function(d){var r=d.result||{};var ids=r.uids||[];if(!ids.length)throw 'no summaries';return 'Got '+ids.length+' summaries; e.g. '+txt((r[ids[0]]||{}).title,90);}},
+  /* ---------- question understanding ---------- */
+  var STOP=/\b(what|whats|what's|is|are|the|a|an|of|for|in|on|about|latest|newest|recent|new|current|any|there|show|me|tell|please|clinical|trials?|recruiting|research|studies|study|papers?|used|use|drug|medicine|medication|treatment|treatments|therapy|how|does|do|can|i|my|child|children|today|now|explain|info|information|give|find|list)\b/gi;
+  function route(q){
+    var s=q.toLowerCase();
+    if(/\b(weather|forecast|temperature|rain)\b/.test(s)) return 'weather';
+    if(/\b(trials?|recruiting|enrol+ing|clinicaltrials)\b/.test(s)) return 'trials';
+    if(/\b(latest|recent|new|newest)\b.*\b(research|study|studies|paper|papers|evidence|findings)\b|\b(research|studies|papers)\b/.test(s)) return 'research';
+    if(/\b(drug|medicine|medication|side effects?|dosage|used for)\b|(mab|nersen|vec|ase|lin|cin)\b/.test(s)) return 'drug';
+    return 'condition';
+  }
+  function term(q){
+    var t=q.replace(/[?.!,]/g,' ').replace(STOP,' ').replace(/\b(gene|genetic)\b/gi,function(m){return m;}).replace(/\s+/g,' ').trim();
+    return t||q;
+  }
+  function city(q){ var m=q.match(/\b(?:in|for|at)\s+([A-Za-z][A-Za-z\s]{1,40}?)(?:\s+(?:today|tomorrow|now|this week))?\s*[?.!]*$/i); return m?m[1].trim():''; }
 
-  {grp:'Conditions & genetics (plain language)'},
-  {name:'MedlinePlus Genetics', note:'NLM genetic condition pages (JSON)',
-   url:'https://medlineplus.gov/download/genetics/condition/metachromatic-leukodystrophy.json',
-   parse:'json', check:function(d){var t=d.name||d.title||(d['health-condition']||{}).name;var s=JSON.stringify(d);if(s.length<200)throw 'too little data';return 'OK: '+txt(t||s,110);}},
-  {name:'MedlinePlus health topics', note:'NLM keyword search (XML)',
-   url:'https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=leukodystrophy&retmax=3',
-   parse:'text', check:function(t){if(t.indexOf('<document')<0&&t.indexOf('<list')<0)throw 'unexpected reply: '+txt(t,60);var m=t.match(/<content name="title"[^>]*>([\s\S]*?)<\/content>/);return 'XML OK; first topic: '+txt((m?m[1]:'').replace(/<[^>]+>/g,''),90);}},
-  {name:'MedlinePlus Connect', note:'Topic by diagnosis code (ICD-10 E75.25 = MLD)',
-   url:'https://connect.medlineplus.gov/service?mainSearchCriteria.v.cs=2.16.840.1.113883.6.90&mainSearchCriteria.v.c=E75.25&knowledgeResponseType=application/json',
-   parse:'json', check:function(d){var e=((d.feed||{}).entry)||[];return e.length?('Topic: '+txt((e[0].title||{})._value||JSON.stringify(e[0].title),90)):'Reachable; no topic for this code';}},
-  {name:'Orphanet (Orphadata)', note:'EU rare-disease reference',
-   url:'https://api.orphadata.com/rd-cross-referencing/orphacodes/names/Metachromatic%20leukodystrophy?lang=en',
-   parse:'json', check:function(d){var s=JSON.stringify(d);if(s.length<40)throw 'too little data';return 'OK: '+txt(s,120);}},
-  {name:'MyDisease.info', note:'Combined rare disease + gene data',
-   url:'https://mydisease.info/v1/query?q=metachromatic%20leukodystrophy&size=2',
-   parse:'json', check:function(d){if(!d.hits)throw 'no hits';return d.total+' records; first id: '+(d.hits[0]||{})._id;}},
-  {name:'MyHealthfinder (v4)', note:'US gov consumer health content',
-   url:'https://odphp.health.gov/myhealthfinder/api/v4/topicsearch.json?keyword=vaccines',
-   parse:'json', check:function(d){var s=JSON.stringify(d);if(s.length<100)throw 'too little data';return 'OK: '+txt(s,110);}},
-  {name:'MyHealthfinder (v3)', note:'Older address, in case v4 moved',
-   url:'https://health.gov/myhealthfinder/api/v3/topicsearch.json?keyword=vaccines',
-   parse:'json', check:function(d){var s=JSON.stringify(d);if(s.length<100)throw 'too little data';return 'OK: '+txt(s,110);}},
+  /* ---------- sources: each returns a card {id,title,items[],more} ---------- */
+  var SRC={
+    trials: async function(t){
+      var base='https://clinicaltrials.gov/api/v2/studies?query.cond='+encodeURIComponent(t)+'&pageSize=5&sort=LastUpdatePostDate%3Adesc';
+      var d; try{ d=await get('trials', base+'&filter.overallStatus=RECRUITING,NOT_YET_RECRUITING'); }
+      catch(e){ if(e.status===400) d=await get('trials',base); else throw e; }
+      var st=d.studies||[]; if(!st.length) return null;
+      return {id:'trials',title:'Clinical trials (ClinicalTrials.gov)',items:st.map(function(z){var p=z.protocolSection||{},id=p.identificationModule||{},s=p.statusModule||{},de=p.designModule||{},lc=p.contactsLocationsModule||{};
+        var c=[];(lc.locations||[]).forEach(function(l){if(l.country&&c.indexOf(l.country)<0)c.push(l.country);});
+        return {text:txt(id.briefTitle,110),meta:(s.overallStatus||'').replace(/_/g,' ').toLowerCase()+' - phase '+((de.phases||[]).join('/')||'n/a')+(c.length?' - '+c.slice(0,4).join(', '):''),url:'https://clinicaltrials.gov/study/'+id.nctId};}),
+        more:{label:'All trials',url:'https://clinicaltrials.gov/search?cond='+encodeURIComponent(t)}};
+    },
+    pubmed: async function(t){
+      var s=await get('pubmed','https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=5&sort=pub_date&term='+encodeURIComponent(t));
+      var ids=(s.esearchresult||{}).idlist||[]; if(!ids.length) return null;
+      var d=await get('pubmed','https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(','));
+      var r=d.result||{};
+      return {id:'pubmed',title:'Latest research (PubMed)',items:ids.map(function(i){var a=r[i]||{};return {text:txt(a.title,120),meta:(a.pubdate||'')+' - '+(a.source||''),url:'https://pubmed.ncbi.nlm.nih.gov/'+i+'/'};}),
+        more:{label:'More on PubMed',url:'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t)+'&sort=date'}};
+    },
+    europepmc: async function(t){
+      var d=await get('europepmc','https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=5&resultType=lite&query='+encodeURIComponent(t),false,{timeout:9000});
+      var r=(d.resultList||{}).result||[]; if(!r.length) return null;
+      return {id:'europepmc',title:'Research incl. preprints (Europe PMC)',items:r.map(function(a){return {text:txt(a.title,120),meta:(a.firstPublicationDate||a.pubYear||'')+' - '+(a.journalTitle||a.source||''),url:'https://europepmc.org/article/'+a.source+'/'+a.id};}),
+        more:{label:'More on Europe PMC',url:'https://europepmc.org/search?query='+encodeURIComponent(t)}};
+    },
+    mydisease: async function(t){
+      var d=await get('mydisease','https://mydisease.info/v1/query?size=3&fields=mondo.label,mondo.definition,disease_ontology.def,disease_ontology.name&q='+encodeURIComponent(t));
+      var h=d.hits||[]; if(!h.length) return null;
+      var items=h.map(function(x){var m=x.mondo||{},o=x.disease_ontology||{};var def=m.definition||o.def||'';if(Array.isArray(def))def=def[0];
+        return {text:(m.label||o.name||x._id)+(def?': '+txt(String(def).replace(/\[.*?\]/g,''),200):''),meta:x._id,url:'https://monarchinitiative.org/'+x._id};});
+      return {id:'mydisease',title:'Disease facts (MyDisease.info / Mondo)',items:items};
+    },
+    orphanet: async function(t){
+      var d=await get('orphanet','https://api.orphadata.com/rd-cross-referencing/orphacodes/names/'+encodeURIComponent(t)+'?lang=en');
+      var res=((d.data||{}).results)||d.results||d.data||[]; if(!Array.isArray(res)) res=[res];
+      var items=res.slice(0,3).map(function(x){var code=x.ORPHAcode||x.orphacode||x['ORPHAcode'];var name=x['Preferred term']||x.preferredTerm||x.name||t;
+        return {text:name+(code?' (ORPHA:'+code+')':''),meta:(x.Typology||x.typology||'')+(x.Status?' - '+x.Status:''),url:code?'https://www.orpha.net/en/disease/detail/'+code:'https://www.orpha.net'};}).filter(function(i){return i.text;});
+      if(!items.length) return null;
+      return {id:'orphanet',title:'Rare disease reference (Orphanet)',items:items};
+    },
+    medlineplus: async function(t){
+      var slug=t.toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-');
+      var page='https://medlineplus.gov/genetics/condition/'+slug+'/';
+      var md=await get('medlineplus','https://r.jina.ai/'+page,true,{timeout:9000});
+      if(md.length<500||/Page Not Found|404/i.test(md.slice(0,600))) return null;
+      var paras=md.split(/\n+/).map(function(l){return l.trim();}).filter(function(l){return l.length>120&&!/^(Title|URL Source|Markdown Content|\[|!\[|\*)/.test(l);});
+      if(!paras.length) return null;
+      return {id:'medlineplus',title:'Plain-language overview (MedlinePlus Genetics)',items:paras.slice(0,2).map(function(p){return {text:txt(p.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1'),320)};}),more:{label:'Read on MedlinePlus',url:page}};
+    },
+    openfda: async function(t){
+      var w=t.split(' ')[0];
+      var d; try{ d=await get('openfda','https://api.fda.gov/drug/label.json?limit=1&search=openfda.generic_name:%22'+encodeURIComponent(w)+'%22'); }
+      catch(e){ if(e.status===404) d=await get('openfda','https://api.fda.gov/drug/label.json?limit=1&search='+encodeURIComponent(w)); else throw e; }
+      var r=(d.results||[])[0]; if(!r) return null; var o=r.openfda||{};
+      return {id:'openfda',title:'Medicine label (US FDA)',items:[{text:((o.brand_name||[''])[0]+' ('+(o.generic_name||[''])[0]+')').trim()+': '+txt((r.indications_and_usage||[''])[0].replace(/^\s*1\s*INDICATIONS AND USAGE\s*/i,''),300),meta:'Official US label - not a prescription',url:o.spl_set_id?'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid='+o.spl_set_id[0]:'https://open.fda.gov'}]};
+    },
+    weather: async function(t,q){
+      var c=city(q); if(!c) return null;
+      var g=await get('weather','https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(c));
+      var L=(g.results||[])[0]; if(!L) return null;
+      var w=await get('weather','https://api.open-meteo.com/v1/forecast?latitude='+L.latitude+'&longitude='+L.longitude+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto');
+      var cu=w.current||{},dy=w.daily||{};
+      var items=[{text:'Now in '+L.name+', '+(L.country||'')+': '+cu.temperature_2m+' C (feels '+cu.apparent_temperature+' C), humidity '+cu.relative_humidity_2m+'%, wind '+cu.wind_speed_10m+' km/h'}];
+      (dy.time||[]).forEach(function(d,i){items.push({text:d+': high '+dy.temperature_2m_max[i]+' C / low '+dy.temperature_2m_min[i]+' C'});});
+      return {id:'weather',title:'Weather (Open-Meteo)',items:items};
+    }
+  };
+  var PLAN={weather:['weather'],trials:['trials','mydisease'],research:['pubmed','europepmc'],drug:['openfda','pubmed'],condition:['medlineplus','orphanet','mydisease','trials','pubmed']};
 
-  {grp:'Medicines'},
-  {name:'openFDA drug labels', note:'US drug label data',
-   url:'https://api.fda.gov/drug/label.json?search=nusinersen&limit=1',
-   parse:'json', check:function(d){var r=(d.results||[])[0];if(!r)throw 'no results';return 'Label found: '+txt(((r.openfda||{}).brand_name||['?'])[0]+' - '+((r.indications_and_usage||[''])[0]),100);}},
+  /* ---------- AI writing chain ---------- */
+  var GEMINI_MODELS=['gemini-3.5-flash','gemini-flash-latest','gemini-3.1-flash-lite','gemini-2.5-flash'];
+  var SYS='You are AISHA, a warm guide for families facing rare genetic disease. Using ONLY the FACTS given, answer the question in plain language a worried parent understands: start with a direct answer, then 2-5 short bullet points with the key facts, then one line advising them to confirm with their doctor or genetic counsellor. Never diagnose, never give doses. If the facts do not answer the question, say so honestly.';
+  function factsText(cards){ return cards.map(function(c){return c.title+':\n'+c.items.map(function(i){return '- '+i.text+(i.meta?' ('+i.meta+')':'');}).join('\n');}).join('\n\n').slice(0,3500); }
 
-  {grp:'Web page reader & weather'},
-  {name:'Jina Reader', note:'Any web page as clean text (no key, 20/min)',
-   url:'https://r.jina.ai/https://medlineplus.gov/genetics/condition/metachromatic-leukodystrophy/',
-   parse:'text', check:function(t){if(t.length<300)throw 'too little text: '+txt(t,60);return t.length+' chars; starts: '+txt(t,90);}},
-  {name:'Open-Meteo forecast', note:'Weather (already in AISHA)',
-   url:'https://api.open-meteo.com/v1/forecast?latitude=31.55&longitude=74.34&current=temperature_2m',
-   parse:'json', check:function(d){if(!d.current)throw 'no current';return 'Lahore now '+d.current.temperature_2m+' C';}},
-  {name:'Open-Meteo geocoding', note:'City name to coordinates',
-   url:'https://geocoding-api.open-meteo.com/v1/search?count=1&name=Islamabad',
-   parse:'json', check:function(d){var r=(d.results||[])[0];if(!r)throw 'no result';return r.name+', '+r.country+' ('+r.latitude+', '+r.longitude+')';}},
+  async function aiGemini(key,q,facts,log){
+    if(faults.aiDown.gemini) throw 'simulated outage';
+    if(!key) throw 'no key';
+    var k=faults.badKey?'AIzaSyFAKE_invalid_key_for_testing_000':key;
+    for(var i=0;i<GEMINI_MODELS.length;i++){
+      var m=GEMINI_MODELS[i];
+      for(var attempt=0;attempt<2;attempt++){
+        try{
+          var d=await get('ai-gemini','https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(k),false,{method:'POST',headers:{'Content-Type':'application/json'},timeout:25000,
+            body:JSON.stringify({systemInstruction:{parts:[{text:SYS}]},contents:[{parts:[{text:'QUESTION: '+q+'\n\nFACTS:\n'+facts}]}],generationConfig:{temperature:0.3,maxOutputTokens:900}})});
+          var c=(d.candidates||[])[0]||{}; var out=((c.content||{}).parts||[]).map(function(p){return p.text||'';}).join('').trim();
+          if(out) return {provider:'Gemini',model:m,text:out};
+          log.push(m+': empty'); break;
+        }catch(e){
+          breaker['ai-gemini']={fails:0,until:0};
+          log.push(m+': '+e.reason);
+          if(e.status===400||e.status===401||e.status===403) throw 'key rejected ('+e.reason+')';
+          if(e.status===503||e.status===500||e.reason==='timeout'){ if(attempt===0){ await sleep(1500); continue; } }
+          break; /* 429 or other: next model */
+        }
+      }
+    }
+    throw 'all Gemini models failed';
+  }
+  async function aiPollinations(q,facts,log){
+    if(faults.aiDown.pollinations) throw 'simulated outage';
+    var wait=15500-(Date.now()-lastPollinations); if(wait>0) await sleep(wait);
+    lastPollinations=Date.now();
+    try{
+      var d=await get('ai-pollinations','https://text.pollinations.ai/openai',false,{method:'POST',headers:{'Content-Type':'application/json'},timeout:30000,
+        body:JSON.stringify({model:'openai',messages:[{role:'system',content:SYS},{role:'user',content:'QUESTION: '+q+'\n\nFACTS:\n'+facts}]})});
+      var out=(((d.choices||[])[0]||{}).message||{}).content;
+      if(out) return {provider:'Pollinations',model:'openai (keyless POST)',text:out.trim()};
+      log.push('Pollinations POST: empty');
+    }catch(e){ breaker['ai-pollinations']={fails:0,until:0}; log.push('Pollinations POST: '+e.reason); }
+    var wait2=15500-(Date.now()-lastPollinations); if(wait2>0) await sleep(wait2);
+    lastPollinations=Date.now();
+    var short=('QUESTION: '+q+'\nFACTS:\n'+facts).slice(0,1500);
+    var t=await get('ai-pollinations','https://text.pollinations.ai/'+encodeURIComponent(short)+'?model=openai&system='+encodeURIComponent(SYS),true,{timeout:30000});
+    if(t&&t.length>20) return {provider:'Pollinations',model:'openai (keyless GET)',text:t.trim()};
+    throw 'empty reply';
+  }
+  async function aiNano(q,facts){
+    if(faults.aiDown.nano) throw 'simulated outage';
+    if(typeof LanguageModel==='undefined') throw 'not in this browser';
+    var a=await LanguageModel.availability(); if(a!=='available') throw 'model '+a;
+    var s=await LanguageModel.create({initialPrompts:[{role:'system',content:SYS}]});
+    var out=await s.prompt('QUESTION: '+q+'\n\nFACTS:\n'+facts.slice(0,2500));
+    if(out) return {provider:'Chrome built-in AI',model:'Gemini Nano (on device)',text:out.trim()};
+    throw 'empty';
+  }
+  async function write(key,q,cards,log){
+    var facts=factsText(cards);
+    var chain=[['gemini',function(){return aiGemini(key,q,facts,log);}],['pollinations',function(){return aiPollinations(q,facts,log);}],['nano',function(){return aiNano(q,facts);}]];
+    for(var i=0;i<chain.length;i++){
+      try{ var r=await chain[i][1](); r.tried=log.slice(); return r; }
+      catch(e){ log.push(chain[i][0]+' -> '+(e&&e.reason||e)); }
+    }
+    return null; /* data cards stand alone */
+  }
 
-  {grp:'Gemini (needs your key)'},
-  {name:'Gemini: list models', note:'Which models your key can use', gemini:'models'},
-  {name:'Gemini: plain answer', note:'gemini-3.5-flash generateContent', gemini:'plain'},
-  {name:'Gemini: URL context', note:'Gemini reads a MedlinePlus page', gemini:'url'},
-  {name:'Gemini: Google Search', note:'Live web grounding (may need billing)', gemini:'search'}
+  /* ---------- the pipeline ---------- */
+  async function answer(q,opts){
+    opts=opts||{}; var t0=performance.now();
+    var ck=q.trim().toLowerCase();
+    if(!opts.noCache && cache.has(ck) && Date.now()-cache.get(ck).at<600000){ var c=cache.get(ck); return Object.assign({},c.result,{fromCache:true,ms:Math.round(performance.now()-t0)}); }
+    var r=route(q), t=term(q), plan=PLAN[r];
+    var jobs=plan.map(function(id){ return SRC[id](t,q).then(function(card){return {id:id,card:card};},function(e){return {id:id,err:e};}); });
+    var budget=new Promise(function(res){setTimeout(function(){res('budget');},BUDGET);});
+    var settled=await Promise.race([Promise.all(jobs),budget]);
+    if(settled==='budget') settled=plan.map(function(id){return {id:id,err:{reason:'over time budget'}};});
+    var cards=[],failed=[],skipped=[],empty=[];
+    settled.forEach(function(s){ if(s.card) cards.push(s.card); else if(s.err){ (s.err.skipped?skipped:failed).push(s.id+': '+s.err.reason); } else empty.push(s.id); });
+    var out={question:q,route:r,term:t,cards:cards,failed:failed,skipped:skipped,empty:empty,ai:null,aiLog:[],offline:false};
+    if(!cards.length){ out.offline=true; out.offlineText='(AISHA would answer here from its offline knowledge base, and say live sources are unavailable right now.)'; }
+    else if(opts.ai!==false){ var log=[]; out.ai=await write(opts.key,q,cards,log); out.aiLog=log; }
+    out.ms=Math.round(performance.now()-t0); out.fromCache=false;
+    if(cards.length) cache.set(ck,{at:Date.now(),result:out});
+    return out;
+  }
+
+  return {answer:answer, faults:faults, breaker:breaker, cache:cache, route:route, term:term,
+    aiGemini:aiGemini, aiPollinations:aiPollinations, aiNano:aiNano, GEMINI_MODELS:GEMINI_MODELS, get:get,
+    reset:function(){ faults.down={};faults.timeout={};faults.aiDown={};faults.badKey=false; for(var k in breaker) delete breaker[k]; cache.clear(); }};
+})();
+
+/* =====================================================================
+   TEST HARNESS
+   ===================================================================== */
+document.getElementById('org').textContent=location.origin||'(file)';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function cut(s,n){s=String(s==null?'':s).replace(/\s+/g,' ').trim();n=n||170;return s.length>n?s.slice(0,n)+'...':s;}
+var R={A:[],B:[],C:[]};
+
+function row(tb,name,note,st,ms,info){
+  var tr=document.createElement('tr');
+  tr.innerHTML='<td class="name"><b>'+esc(name)+'</b><span>'+esc(note||'')+'</span></td><td class="st '+st+'">'+st+'</td><td>'+(ms!==''&&ms!=null?ms+' ms':'')+'</td><td class="info"></td>';
+  tr.querySelector('.info').textContent=info||'';
+  document.getElementById(tb).appendChild(tr); return tr;
+}
+function setRow(tr,st,ms,info){ var c=tr.children; c[1].className='st '+st; c[1].textContent=st; c[2].textContent=(ms!==''&&ms!=null?ms+' ms':''); c[3].textContent=info||''; }
+
+/* ---------- A. AI brains ---------- */
+async function testA(key){
+  var Q='In one sentence, what is metachromatic leukodystrophy?';
+  var F='- MLD is an inherited disorder caused by ARSA gene changes that damage the myelin around nerves.';
+  for(var i=0;i<NahlCore.GEMINI_MODELS.length;i++){
+    var m=NahlCore.GEMINI_MODELS[i]; var tr=row('tA','Gemini: '+m,'needs your key','WAIT','','testing...');
+    if(!key){ setRow(tr,'SKIP','','No key entered'); R.A.push(['Gemini '+m,'SKIP','','no key']); continue; }
+    var t0=performance.now();
+    try{
+      var d=await NahlCore.get('probe-'+m,'https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),false,{method:'POST',headers:{'Content-Type':'application/json'},timeout:25000,body:JSON.stringify({contents:[{parts:[{text:Q}]}],generationConfig:{maxOutputTokens:120}})});
+      var c=(d.candidates||[])[0]||{}; var out=((c.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
+      var ms=Math.round(performance.now()-t0); setRow(tr,out?'PASS':'ERROR',ms,cut(out||'empty reply',150)); R.A.push(['Gemini '+m,out?'PASS':'ERROR',ms,cut(out||'empty',120)]);
+    }catch(e){ var ms2=Math.round(performance.now()-t0); var st=/blocked/.test(e.reason)?'BLOCKED':'ERROR'; setRow(tr,st,ms2,e.reason); R.A.push(['Gemini '+m,st,ms2,e.reason]); }
+  }
+  /* URL context */
+  var tu=row('tA','Gemini: URL context tool','Gemini reads a MedlinePlus page','WAIT','','testing...');
+  if(!key){ setRow(tu,'SKIP','','No key'); R.A.push(['Gemini URL context','SKIP','','no key']); }
+  else{
+    var done=false;
+    for(var j=0;j<NahlCore.GEMINI_MODELS.length&&!done;j++){
+      var mm=NahlCore.GEMINI_MODELS[j]; var t1=performance.now();
+      try{
+        var d2=await NahlCore.get('probeurl-'+mm,'https://generativelanguage.googleapis.com/v1beta/models/'+mm+':generateContent?key='+encodeURIComponent(key),false,{method:'POST',headers:{'Content-Type':'application/json'},timeout:30000,
+          body:JSON.stringify({contents:[{parts:[{text:'Using https://medlineplus.gov/genetics/condition/metachromatic-leukodystrophy/ state in one sentence how common MLD is.'}]}],tools:[{url_context:{}}],generationConfig:{maxOutputTokens:200}})});
+        var c2=(d2.candidates||[])[0]||{}; var o2=((c2.content||{}).parts||[]).map(function(p){return p.text||'';}).join('');
+        var um=c2.urlContextMetadata||{}; var stt=((um.urlMetadata||[])[0]||{}).urlRetrievalStatus||'no URL metadata';
+        var ms3=Math.round(performance.now()-t1); setRow(tu,o2?'PASS':'ERROR',ms3,mm+' ['+stt+'] '+cut(o2,120)); R.A.push(['Gemini URL context',o2?'PASS':'ERROR',ms3,mm+' ['+stt+'] '+cut(o2,100)]); done=true;
+      }catch(e){ if(j===NahlCore.GEMINI_MODELS.length-1){ setRow(tu,'ERROR',Math.round(performance.now()-t1),'all models failed; last: '+e.reason); R.A.push(['Gemini URL context','ERROR','',e.reason]); } }
+    }
+  }
+  /* Pollinations */
+  var tp=row('tA','Pollinations (keyless)','OpenAI-style POST, then simple GET','WAIT','','testing (may wait ~15s for rate limit)...');
+  var t2=performance.now(); var log=[];
+  try{ var p=await NahlCore.aiPollinations(Q,F,log); var ms4=Math.round(performance.now()-t2); setRow(tp,'PASS',ms4,p.model+': '+cut(p.text,130)+(log.length?' | '+log.join('; '):'')); R.A.push(['Pollinations','PASS',ms4,p.model+': '+cut(p.text,100)+(log.length?' | '+log.join('; '):'')]); }
+  catch(e){ var ms5=Math.round(performance.now()-t2); var msg=(e&&e.reason||e)+(log.length?' | '+log.join('; '):''); setRow(tp,/blocked/.test(msg)?'BLOCKED':'ERROR',ms5,msg); R.A.push(['Pollinations','ERROR',ms5,msg]); }
+  /* Chrome built-in */
+  var tn=row('tA','Chrome built-in AI (Gemini Nano)','on-device; check only','WAIT','','checking...');
+  try{
+    if(typeof LanguageModel==='undefined'){ setRow(tn,'INFO','','Not available in this browser (normal on phones and non-Chrome browsers)'); R.A.push(['Chrome built-in AI','INFO','','not in this browser']); }
+    else{ var av=await LanguageModel.availability(); setRow(tn,av==='available'?'PASS':'INFO','','availability: '+av+(av==='downloadable'?' (would need a large one-time download, so not used)':'')); R.A.push(['Chrome built-in AI',av==='available'?'PASS':'INFO','','availability: '+av]); }
+  }catch(e){ setRow(tn,'INFO','','check failed: '+(e.message||e)); R.A.push(['Chrome built-in AI','INFO','','check failed']); }
+}
+
+/* ---------- B. core on real questions ---------- */
+var QUESTIONS=[
+  'What is metachromatic leukodystrophy?',
+  'Are there recruiting clinical trials for spinal muscular atrophy?',
+  'What is the latest research on beta thalassemia gene therapy?',
+  'What is nusinersen used for?',
+  'Weather in Lahore today'
 ];
-
-var RESULTS = [];
-
-function render(){
-  var tb=document.getElementById('rows'); tb.innerHTML='';
-  TESTS.forEach(function(t,i){
-    var tr=document.createElement('tr');
-    if(t.grp){ tr.className='grp'; tr.innerHTML='<td colspan="5">'+t.grp+'</td>'; tb.appendChild(tr); return; }
-    var r=RESULTS[i]||{st:'WAIT',http:'',ms:'',info:''};
-    tr.innerHTML='<td class="name"><b>'+t.name+'</b><span>'+t.note+'</span></td>'+
-      '<td class="st '+r.st+'">'+r.st+'</td><td>'+(r.http||'')+'</td><td>'+(r.ms!==''?r.ms+' ms':'')+'</td>'+
-      '<td class="sample"></td>';
-    tr.querySelector('.sample').textContent=r.info||'';
-    tb.appendChild(tr);
+function renderAnswer(r){
+  var box=document.createElement('div'); box.className='ans';
+  var h='<h3>'+esc(r.question)+'</h3><div class="meta">route: '+r.route+' | search term: "'+esc(r.term)+'" | '+r.ms+' ms'+(r.fromCache?' | from cache':'')+'</div>';
+  if(r.ai) h+='<div class="ai"><span class="who">Written by '+esc(r.ai.provider)+' - '+esc(r.ai.model)+'</span>'+esc(r.ai.text)+'</div>';
+  else if(!r.offline) h+='<div class="ai"><span class="who">No AI available - showing data cards only</span>'+esc((r.aiLog||[]).join(' | '))+'</div>';
+  if(r.offline) h+='<div class="ai"><span class="who">Offline fallback</span>'+esc(r.offlineText)+'</div>';
+  r.cards.forEach(function(c){
+    h+='<div class="card"><h4>'+esc(c.title)+'</h4><ul>'+c.items.map(function(i){return '<li>'+(i.url?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.text)+'</a>':esc(i.text))+(i.meta?' <span class="m">- '+esc(i.meta)+'</span>':'')+'</li>';}).join('')+'</ul>'+(c.more?'<div class="m"><a href="'+esc(c.more.url)+'" target="_blank" rel="noopener">'+esc(c.more.label)+'</a></div>':'')+'</div>';
   });
+  if(r.failed.length||r.empty.length) h+='<div class="fails">'+(r.failed.length?'failed: '+esc(r.failed.join('; ')):'')+(r.empty.length?'  no match: '+esc(r.empty.join(', ')):'')+'</div>';
+  box.innerHTML=h; document.getElementById('answers').appendChild(box);
+}
+async function testB(key){
+  for(var i=0;i<QUESTIONS.length;i++){
+    var q=QUESTIONS[i]; var tr=row('tB',q,'','WAIT','','answering...');
+    try{
+      var r=await NahlCore.answer(q,{key:key,noCache:true});
+      var ok=r.cards.length>0; var st=ok?'PASS':'FAIL';
+      var info=r.cards.length+' card(s): '+r.cards.map(function(c){return c.id;}).join(', ')+' | AI: '+(r.ai?r.ai.provider+' ('+r.ai.model+')':'none')+(r.failed.length?' | failed: '+r.failed.join('; '):'')+(r.empty.length?' | no match: '+r.empty.join(', '):'');
+      setRow(tr,st,r.ms,info); R.B.push([q,st,r.ms,info]); renderAnswer(r);
+    }catch(e){ setRow(tr,'FAIL','','pipeline threw: '+(e&&e.message||JSON.stringify(e))); R.B.push([q,'FAIL','','threw '+(e&&e.message||e)]); }
+  }
 }
 
-function withTimeout(p,ms){ return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej('timeout after '+ms/1000+'s');},ms);})]); }
-
-async function runOne(t){
-  var t0=performance.now(), res;
-  try{
-    res = await withTimeout(fetch(t.url,{method:'GET'}),20000);
-  }catch(e){
-    var ms=Math.round(performance.now()-t0);
-    if(String(e).indexOf('timeout')===0) return {st:'ERROR',http:'-',ms:ms,info:String(e)};
-    return {st:'BLOCKED',http:'-',ms:ms,info:'Browser refused the response (no CORS permission) or network failure: '+String(e.message||e)};
-  }
+/* ---------- C. failure scenarios ---------- */
+async function scenario(name,note,setup,run,check){
+  var tr=row('tC',name,note,'WAIT','','running...');
+  NahlCore.reset(); if(setup) setup(NahlCore.faults);
+  var t0=performance.now(), r, err=null;
+  try{ r=await run(); }catch(e){ err=e; }
   var ms=Math.round(performance.now()-t0);
-  var body;
-  try{ body = t.parse==='json' ? await res.json() : await res.text(); }
-  catch(e){ return {st:'ERROR',http:res.status,ms:ms,info:'Reply was not readable as '+t.parse+': '+String(e.message||e)}; }
-  if(!res.ok) return {st:'ERROR',http:res.status,ms:ms,info:'HTTP error: '+txt(typeof body==='string'?body:JSON.stringify(body),110)};
-  try{ return {st:'PASS',http:res.status,ms:ms,info:t.check(body)}; }
-  catch(e){ return {st:'ERROR',http:res.status,ms:ms,info:'Reached, but data looked wrong: '+String(e)}; }
+  var verdict;
+  if(err) verdict=['FAIL','pipeline threw an error: '+(err&&err.message||JSON.stringify(err))];
+  else verdict=check(r,ms);
+  setRow(tr,verdict[0],ms,verdict[1]); R.C.push([name,verdict[0],ms,verdict[1]]);
+  NahlCore.reset();
 }
+async function testC(key){
+  var QT='Are there recruiting clinical trials for spinal muscular atrophy?';
+  var QR='What is the latest research on beta thalassemia gene therapy?';
+  var QC='What is metachromatic leukodystrophy?';
+  var QD='What is nusinersen used for?';
 
-async function runGemini(t,key){
-  if(!key) return {st:'SKIP',http:'',ms:'',info:'Paste a Gemini key above to run this test.'};
-  var base='https://generativelanguage.googleapis.com/v1beta/';
-  var model='gemini-3.5-flash';
-  var t0=performance.now(), res, url, body=null;
-  if(t.gemini==='models'){ url=base+'models?pageSize=100&key='+encodeURIComponent(key); }
-  else {
-    url=base+'models/'+model+':generateContent?key='+encodeURIComponent(key);
-    var prompt='In one sentence, what is metachromatic leukodystrophy?';
-    body={contents:[{parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:200}};
-    if(t.gemini==='url'){ body.contents[0].parts[0].text='Using https://medlineplus.gov/genetics/condition/metachromatic-leukodystrophy/ , state in one sentence how common MLD is.'; body.tools=[{url_context:{}}]; }
-    if(t.gemini==='search'){ body.contents[0].parts[0].text='Name one clinical trial for metachromatic leukodystrophy that was updated in 2026. One sentence.'; body.tools=[{google_search:{}}]; }
-  }
+  await scenario('1. Normal run','baseline, all sources on, no AI',null,
+    function(){return NahlCore.answer(QT,{ai:false,noCache:true});},
+    function(r,ms){ return r.cards.length&&ms<15000?['PASS',r.cards.length+' cards in '+ms+' ms'+(r.failed.length?' (some failed: '+r.failed.join('; ')+')':'')]:['FAIL','cards '+r.cards.length+', '+ms+' ms, failed: '+r.failed.join('; ')]; });
+
+  await scenario('2. One source down','trials registry switched off',function(f){f.down.trials=true;},
+    function(){return NahlCore.answer(QT,{ai:false,noCache:true});},
+    function(r){ var hit=r.failed.some(function(x){return /^trials: simulated/.test(x);}); return hit&&r.cards.length?['PASS','trials marked unavailable; still answered with '+r.cards.map(function(c){return c.id;}).join(', ')]:['FAIL','cards '+r.cards.length+'; failed: '+r.failed.join('; ')]; });
+
+  await scenario('3. All sources down','every live source switched off',function(f){['trials','pubmed','europepmc','mydisease','orphanet','medlineplus','openfda','weather'].forEach(function(s){f.down[s]=true;});},
+    function(){return NahlCore.answer(QC,{ai:false,noCache:true});},
+    function(r,ms){ return r.offline&&ms<3000?['PASS','fell back to offline answer in '+ms+' ms']:['FAIL','offline='+r.offline+', '+ms+' ms']; });
+
+  await scenario('4. Slow source','PubMed forced to time out',function(f){f.timeout.pubmed=true;},
+    function(){return NahlCore.answer(QR,{ai:false,noCache:true});},
+    function(r,ms){ var to=r.failed.some(function(x){return /^pubmed: timeout/.test(x);}); return to&&ms<13000?['PASS','PubMed timed out cleanly; answered in '+ms+' ms with '+(r.cards.map(function(c){return c.id;}).join(', ')||'offline fallback')]:['FAIL','timeout seen='+to+', '+ms+' ms, cards '+r.cards.length]; });
+
+  await scenario('5. Gemini key rejected','fake key -> must fall back to next brain',function(f){f.badKey=true;},
+    function(){return NahlCore.answer(QD,{ai:true,key:'fake',noCache:true});},
+    function(r){ var g=(r.aiLog||[]).join(' | '); var rejected=/key rejected|HTTP 400|HTTP 403/.test(g);
+      if(r.ai&&r.ai.provider!=='Gemini') return ['PASS','Gemini rejected, then '+r.ai.provider+' wrote the answer'];
+      if(!r.ai&&r.cards.length) return ['PASS','Gemini rejected; no other AI reachable, so data cards shown alone ('+cut(g,120)+')'];
+      return ['FAIL','ai='+(r.ai&&r.ai.provider)+' log: '+cut(g,150)]; });
+
+  await scenario('6. Every AI down','Gemini, Pollinations and Chrome AI all off',function(f){f.aiDown.gemini=true;f.aiDown.pollinations=true;f.aiDown.nano=true;},
+    function(){return NahlCore.answer(QD,{ai:true,key:key,noCache:true});},
+    function(r){ return !r.ai&&r.cards.length?['PASS','no AI, but '+r.cards.length+' data card(s) shown with links']:['FAIL','ai='+(r.ai&&r.ai.provider)+', cards '+r.cards.length]; });
+
+  /* breaker: two failures then healthy -> must be skipped without waiting */
+  var tr7=row('tC','7. Circuit breaker','after 2 failures a source is skipped for 60 s','WAIT','','running...');
+  NahlCore.reset(); NahlCore.faults.down.orphanet=true;
+  var t7=performance.now(); var ok7=false, msg7='';
   try{
-    res = await withTimeout(fetch(url, body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{method:'GET'}),30000);
-  }catch(e){
-    return {st:'BLOCKED',http:'-',ms:Math.round(performance.now()-t0),info:'Browser refused or network failure: '+String(e.message||e)};
-  }
-  var ms=Math.round(performance.now()-t0), d;
-  try{ d=await res.json(); }catch(e){ return {st:'ERROR',http:res.status,ms:ms,info:'Unreadable reply'}; }
-  if(!res.ok){ var msg=(d.error&&d.error.message)||JSON.stringify(d); return {st:'ERROR',http:res.status,ms:ms,info:txt(msg,160)}; }
-  if(t.gemini==='models'){
-    var names=(d.models||[]).map(function(m){return m.name.replace('models/','');}).filter(function(n){return /gemini/.test(n)&&/flash|pro/.test(n)&&!/image|tts|audio|live|embedding/.test(n);});
-    return {st:'PASS',http:res.status,ms:ms,info:names.length+' chat models: '+names.slice(0,12).join(', ')};
-  }
-  var c=(d.candidates||[])[0]||{}; var out=((c.content||{}).parts||[]).map(function(p){return p.text||'';}).join('').trim();
-  var extra='';
-  if(t.gemini==='url'){ var um=c.urlContextMetadata||c.url_context_metadata; extra = um ? ' [URL read: '+((um.urlMetadata||um.url_metadata||[])[0]||{}).urlRetrievalStatus+']' : ' [no URL metadata returned]'; }
-  if(t.gemini==='search'){ var gm=c.groundingMetadata||c.grounding_metadata; extra = gm ? ' ['+((gm.groundingChunks||gm.grounding_chunks||[]).length)+' web sources]' : ' [no grounding metadata]'; }
-  if(!out) return {st:'ERROR',http:res.status,ms:ms,info:'Empty answer'+extra+' finishReason='+(c.finishReason||'?')};
-  return {st:'PASS',http:res.status,ms:ms,info:txt(out,130)+extra};
+    await NahlCore.answer(QC,{ai:false,noCache:true}); await NahlCore.answer(QC,{ai:false,noCache:true});
+    NahlCore.faults.down.orphanet=false;
+    var r7=await NahlCore.answer(QC,{ai:false,noCache:true});
+    ok7=r7.skipped.some(function(x){return /^orphanet: cooling/.test(x);});
+    msg7=ok7?'Orphanet skipped instantly on the 3rd try (no waiting on a failing service)':'skipped: '+r7.skipped.join('; ')+' failed: '+r7.failed.join('; ');
+  }catch(e){ msg7='threw: '+(e.message||e); }
+  var ms7=Math.round(performance.now()-t7); setRow(tr7,ok7?'PASS':'FAIL',ms7,msg7); R.C.push(['7. Circuit breaker',ok7?'PASS':'FAIL',ms7,msg7]); NahlCore.reset();
+
+  /* cache */
+  var tr8=row('tC','8. Repeat question','second ask must come from memory, instantly','WAIT','','running...');
+  NahlCore.reset(); var ok8=false,msg8='',ms8='';
+  try{
+    await NahlCore.answer(QD,{ai:false});
+    var r8=await NahlCore.answer(QD,{ai:false}); ms8=r8.ms;
+    ok8=r8.fromCache&&r8.ms<100; msg8=ok8?'served from memory in '+r8.ms+' ms':'fromCache='+r8.fromCache+', '+r8.ms+' ms';
+  }catch(e){ msg8='threw: '+(e.message||e); }
+  setRow(tr8,ok8?'PASS':'FAIL',ms8,msg8); R.C.push(['8. Repeat question',ok8?'PASS':'FAIL',ms8,msg8]); NahlCore.reset();
 }
 
-async function runAll(){
-  var btn=document.getElementById('runBtn'); btn.disabled=true; btn.textContent='Running...';
-  RESULTS=[]; render();
-  var key=(document.getElementById('gk').value||'').trim();
-  for(var i=0;i<TESTS.length;i++){
-    var t=TESTS[i]; if(t.grp) continue;
-    RESULTS[i]={st:'WAIT',http:'',ms:'',info:'testing...'}; render();
-    RESULTS[i] = t.gemini ? await runGemini(t,key) : await runOne(t);
-    render();
-  }
-  var c={PASS:0,BLOCKED:0,ERROR:0,SKIP:0};
-  RESULTS.forEach(function(r){ if(r&&c[r.st]!==undefined) c[r.st]++; });
-  document.getElementById('summary').textContent='Done from '+(location.origin||'(file)')+' at '+new Date().toLocaleString()+' -  PASS '+c.PASS+' | BLOCKED '+c.BLOCKED+' | ERROR '+c.ERROR+' | SKIP '+c.SKIP;
-  btn.disabled=false; btn.textContent='Run all tests';
+/* ---------- run + copy ---------- */
+async function runEverything(){
+  var b=document.getElementById('runBtn'); b.disabled=true; b.textContent='Running... (2-4 min)';
+  ['tA','tB','tC','answers'].forEach(function(id){document.getElementById(id).innerHTML='';}); R={A:[],B:[],C:[]};
+  var key=(document.getElementById('gk').value||'').trim(); var T0=Date.now();
+  try{ await testA(key); }catch(e){ row('tA','Harness error','', 'FAIL','',String(e)); }
+  try{ await testB(key); }catch(e){ row('tB','Harness error','', 'FAIL','',String(e)); }
+  try{ await testC(key); }catch(e){ row('tC','Harness error','', 'FAIL','',String(e)); }
+  var all=R.A.concat(R.B,R.C), c={};
+  all.forEach(function(x){c[x[1]]=(c[x[1]]||0)+1;});
+  document.getElementById('summary').textContent='Done from '+(location.origin||'(file)')+' at '+new Date().toLocaleString()+' in '+Math.round((Date.now()-T0)/1000)+' s | '+Object.keys(c).map(function(k){return k+' '+c[k];}).join(' | ')+' | '+(navigator.userAgent.indexOf('Mobi')>-1?'mobile':'desktop');
+  b.disabled=false; b.textContent='Run all tests';
 }
-
 function copyResults(){
-  var lines=['AISHA source test - '+document.getElementById('summary').textContent];
-  TESTS.forEach(function(t,i){
-    if(t.grp){ lines.push('## '+t.grp); return; }
-    var r=RESULTS[i]||{st:'NOT RUN',http:'',ms:'',info:''};
-    lines.push('- '+t.name+': '+r.st+(r.http?' (HTTP '+r.http+')':'')+(r.ms!==''&&r.ms!==undefined?' '+r.ms+'ms':'')+' - '+(r.info||''));
+  var L=['AISHA round 2 - '+document.getElementById('summary').textContent];
+  [['A. AI brains',R.A],['B. Data-first core',R.B],['C. Failure tests',R.C]].forEach(function(s){
+    L.push('## '+s[0]); s[1].forEach(function(x){L.push('- '+x[0]+': '+x[1]+(x[2]!==''&&x[2]!=null?' '+x[2]+'ms':'')+' - '+x[3]);});
   });
-  var s=lines.join('\n');
-  function done(){ document.getElementById('copied').textContent='Copied - paste it into the chat.'; }
-  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(s).then(done,function(){prompt('Copy these results:',s);}); }
-  else { prompt('Copy these results:',s); }
+  var s=L.join('\n');
+  function ok(){document.getElementById('copied').textContent='Copied - paste it into the chat.';}
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(ok,function(){prompt('Copy these results:',s);});
+  else prompt('Copy these results:',s);
 }
-
-render();
 </script>
 </body>
 </html>

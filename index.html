@@ -520,56 +520,105 @@
   @keyframes nectarpulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
   @keyframes nectarflash{0%,100%{opacity:.5}50%{opacity:1}}
   @keyframes nectarslide{0%{transform:translateX(-130%)}100%{transform:translateX(360%)}}
-  /* ---- Aisha's Runtime Field (mytnahl v4) ---- */
+  /* ---- Aisha's Runtime Field (mytnahl v5: vertical reading layout) ---- */
   .rtf-tog{position:relative;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:9px;color:var(--muted);width:36px;height:34px;display:flex;align-items:center;justify-content:center;flex:none;}
   .rtf-tog svg{width:17px;height:17px;} .rtf-tog:hover{color:var(--teal);border-color:var(--teal);} .rtf-tog.on{color:var(--teal);border-color:rgba(52,227,196,.55);background:rgba(52,227,196,.08);}
   .rtf-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--honey);color:#241800;font:700 10px/17px var(--mono);display:none;}
   .rtf-tog.has .rtf-n{display:block;}
   .ph .rtf-tog + .x{margin-left:6px;}
-  .rtf{position:fixed;z-index:100;bottom:22px;right:calc(22px + min(460px,95vw) + 14px);width:min(880px,calc(100vw - min(460px,95vw) - 58px));height:min(720px,88vh);background:var(--surface);border:1px solid var(--line2);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);}
+  .rtf{position:fixed;z-index:100;bottom:22px;right:calc(22px + min(460px,95vw) + 14px);width:min(820px,calc(100vw - min(460px,95vw) - 58px));height:min(720px,88vh);background:var(--surface);border:1px solid var(--line2);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.9);}
   .rtf.open{display:flex;} section.rtf{padding:0;margin:0;}
-  .rtf-h{display:flex;align-items:center;gap:11px;padding:12px 17px;border-bottom:1px solid var(--line);}
+  .rtf-h{display:flex;align-items:center;gap:11px;padding:12px 17px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(246,181,60,.06),transparent);}
   .rtf-ht{min-width:0;flex:1;} .rtf-h .ti{font-family:var(--sora);font-weight:600;font-size:15px;color:var(--honey2);}
   .rtf-sub{font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px;}
   .rtf-x,.rtf-back{background:none;border:1px solid var(--line2);border-radius:9px;color:var(--muted);height:34px;display:flex;align-items:center;justify-content:center;gap:4px;flex:none;}
   .rtf-x{width:34px;} .rtf-x svg,.rtf-back svg{width:16px;height:16px;} .rtf-back{display:none;padding:0 10px 0 6px;font-size:12.5px;font-weight:600;}
-  .rtf-body{flex:1;overflow-y:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:16px;}
-  .rtf-empty{margin:auto;max-width:420px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6;padding:20px;border:1px dashed var(--line2);border-radius:14px;}
+  .rtf-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:14px 16px 22px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;}
+  .rtf-empty{margin:auto;max-width:440px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.65;padding:22px;border:1px dashed var(--line2);border-radius:14px;}
   .rtf-empty strong{display:block;color:var(--ink);font-family:var(--sora);margin-bottom:4px;}
-  .rtf-run{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:11px 12px 6px;}
-  .rtf-run.new{border-color:rgba(52,227,196,.45);}
-  .rtf-q{font-family:var(--sora);font-weight:600;font-size:13.5px;color:var(--ink);line-height:1.35;}
-  .rtf-meta{font-family:var(--mono);font-size:10px;color:var(--faint);margin:3px 0 9px;letter-spacing:.02em;}
-  .rtf-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;}
-  .rtf-strip::-webkit-scrollbar{height:6px;} .rtf-strip::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;}
-  .rtf-card{flex:0 0 288px;scroll-snap-align:start;background:var(--surface2);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:11px;padding:10px 12px 11px;display:flex;flex-direction:column;max-height:430px;}
-  .rtf-card.k-trials{border-top-color:var(--honey);} .rtf-card.k-pubmed{border-top-color:var(--blue);} .rtf-card.k-openfda{border-top-color:#B79CFF;} .rtf-card.k-weather{border-top-color:#7FD1FF;}
-  .rtf-card.flash{animation:rtfflash 1.6s ease;}
-  @keyframes rtfflash{0%,100%{box-shadow:none}25%,60%{box-shadow:0 0 0 2px var(--teal),0 0 26px rgba(52,227,196,.35)}}
-  .rtf-ch{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--honey2);display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;}
-  .rtf-ch span:first-child{flex:none;} .rtf-ch span:last-child{color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
-  .rtf-card ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;}
-  .rtf-card li{font-size:12.8px;line-height:1.45;padding:6px 0;border-top:1px solid var(--line);color:var(--ink);overflow-wrap:anywhere;}
-  .rtf-card li:first-child{border-top:none;padding-top:0;}
-  .rtf-card li a{color:var(--ink);} .rtf-card li a:hover{color:var(--teal);}
-  .rtf-card li .mt{display:block;font-family:var(--mono);font-size:10.3px;color:var(--faint);margin-top:2px;}
-  .rtf-more{margin-top:7px;font-size:12px;font-weight:600;color:var(--teal);}
-  .rtf-fail{font-family:var(--mono);font-size:10px;color:var(--faint);margin:0 0 6px;}
+  /* one question = one collapsible run; newest open */
+  .rtf-run{border:1px solid var(--line);border-radius:14px;background:var(--bg2);flex:none;}
+  .rtf-run.new{border-color:rgba(52,227,196,.4);}
+  .rtf-run>summary{list-style:none;cursor:pointer;padding:12px 14px 12px 38px;position:relative;display:flex;flex-direction:column;gap:3px;}
+  .rtf-run>summary::-webkit-details-marker{display:none;}
+  .rtf-run>summary::before{content:"";position:absolute;left:16px;top:17px;width:7px;height:7px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg);transition:transform .2s;}
+  .rtf-run[open]>summary::before{transform:rotate(45deg);top:15px;}
+  .rq{font-family:var(--sora);font-weight:600;font-size:14px;color:var(--ink);line-height:1.35;}
+  .rm{font-family:var(--mono);font-size:10px;color:var(--faint);letter-spacing:.02em;}
+  .rtf-nav{position:sticky;top:-14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 10px;background:var(--bg2);border-bottom:1px solid var(--line);}
+  .rtf-nav button{background:var(--surface2);border:1px solid var(--line2);color:var(--ink);border-radius:100px;padding:4px 11px;font:600 11.5px var(--sans);}
+  .rtf-nav button span{color:var(--honey2);font-family:var(--mono);font-size:10.5px;margin-left:2px;}
+  .rtf-nav button:hover{border-color:var(--teal);color:var(--teal);}
+  .rtf-fail{font-family:var(--mono);font-size:10.5px;color:var(--faint);padding:8px 16px 0;}
+  /* sections */
+  .rs{padding:16px 18px 14px;border-top:1px solid var(--line);scroll-margin-top:52px;}
+  .rtf-nav + .rs,.rtf-fail + .rs{border-top:none;}
+  .rs.flash{animation:rtfflash 1.6s ease;}
+  @keyframes rtfflash{0%,100%{background:transparent}25%,60%{background:rgba(52,227,196,.08)}}
+  .rs-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+  .rs-t{font-family:var(--sora);font-weight:600;font-size:15.5px;color:var(--honey2);}
+  .rs-n{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);margin-left:4px;}
+  .rs-src{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:2px;}
+  .rs-more{margin-top:12px;} .rs-more a{font-size:12.5px;font-weight:600;color:var(--teal);}
+  .rs-note{font-size:12px;color:var(--faint);font-style:italic;}
+  /* MedlinePlus: full reading text */
+  .mp{max-width:72ch;}
+  .mp-name{font-family:var(--sora);font-size:17px;font-weight:600;color:var(--ink);margin-bottom:6px;}
+  .mp-s{margin-top:12px;} .mp-s h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 5px;}
+  .mp p{font-size:14px;line-height:1.7;color:var(--ink);margin:0 0 9px;opacity:.92;}
+  .mp-ul{margin:4px 0 8px;padding-left:18px;font-size:13.5px;line-height:1.6;}
+  .mp-tags{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px;}
+  .mp-tags li{font-size:12px;border:1px solid var(--line2);border-radius:100px;padding:3px 10px;color:var(--muted);}
+  /* trials */
+  .rs-f{display:flex;flex-wrap:wrap;gap:5px;}
+  .rs-f button{background:none;border:1px solid var(--line2);border-radius:100px;color:var(--muted);padding:3px 10px;font:600 11px var(--sans);}
+  .rs-f button span{font-family:var(--mono);font-size:10px;opacity:.75;}
+  .rs-f button.on{background:var(--teal);border-color:var(--teal);color:#04201b;}
+  .tr-list,.pb-list{list-style:none;margin:0;padding:0;counter-reset:n;}
+  .tr-list[data-f="open"] .tr:not(.g-open),.tr-list[data-f="active"] .tr:not(.g-active),.tr-list[data-f="done"] .tr:not(.g-done),.tr-list[data-f="stopped"] .tr:not(.g-stopped){display:none;}
+  .tr,.pb{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative;counter-increment:n;}
+  .tr::before,.pb::before{content:counter(n);position:absolute;left:0;top:13px;font-family:var(--mono);font-size:10.5px;color:var(--faint);width:22px;text-align:right;}
+  .tr:first-child,.pb:first-child{border-top:none;}
+  .tr-top{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px;}
+  .st,.ph-b,.pk-b,.pt-b{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:2px 7px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap;}
+  .st-open{background:rgba(52,227,196,.14);border-color:rgba(52,227,196,.45);color:var(--teal);}
+  .st-active{background:rgba(90,169,240,.12);border-color:rgba(90,169,240,.4);color:var(--blue);}
+  .st-done{color:var(--muted);} .st-stopped{color:#F08A7E;border-color:rgba(240,138,126,.4);}
+  .pk-b{background:rgba(246,181,60,.14);border-color:rgba(246,181,60,.5);color:var(--honey2);}
+  .pt-b{font-size:9px;padding:1px 6px;vertical-align:2px;}
+  .tr-t,.pb-t{color:var(--ink);font-weight:600;font-size:14px;line-height:1.45;}
+  .tr-t:hover,.pb-t:hover{color:var(--teal);}
+  .tr-i{font-size:12.8px;color:var(--muted);margin-top:4px;line-height:1.5;} .tr-i b{color:var(--ink);font-weight:600;}
+  .tr-m,.pb-m{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.55;}
+  .pb-a{font-size:12.5px;color:var(--muted);margin-top:3px;}
+  /* chat answer */
+  .m.rich{white-space:normal;max-width:94%;}
+  .m.rich .ab-h{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--honey2);margin-bottom:6px;}
+  .m.rich .ab-body p{margin:0 0 8px;} .m.rich .ab-body p:last-child{margin-bottom:0;}
+  .m.rich .attr{font-size:11px;color:var(--faint);margin-top:6px;}
+  .m.rich .soft{font-size:12.5px;color:var(--muted);}
+  .kbn{margin-top:11px;border:1px solid rgba(246,181,60,.3);background:rgba(246,181,60,.05);border-radius:11px;padding:10px 12px;}
+  .kbn-h{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--honey2);margin-bottom:7px;}
+  .kbn dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 6px;font-size:12.8px;}
+  .kbn dt{color:var(--faint);} .kbn dd{margin:0;color:var(--ink);}
+  .kbn p{font-size:12.8px;margin:6px 0 0;line-height:1.5;}
+  .linkrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;}
+  .m.bot a.lbtn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;text-decoration:none;}
+  .m.bot a.lbtn span{color:var(--teal);} .m.bot a.lbtn:hover{border-color:var(--teal);color:var(--teal);}
   .srcrow{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;white-space:normal;}
-  .srcrow .lbl{font-size:11px;color:var(--faint);margin-right:2px;}
-  .srcchip{background:rgba(52,227,196,.1);border:1px solid rgba(52,227,196,.35);color:var(--teal);border-radius:100px;padding:3px 10px;font:600 11.5px var(--sans);line-height:1.4;}
+  .srcrow .lbl{font-size:11px;color:var(--faint);margin-right:2px;width:100%;}
+  .srcchip{background:rgba(52,227,196,.1);border:1px solid rgba(52,227,196,.35);color:var(--teal);border-radius:100px;padding:4px 11px;font:600 11.5px var(--sans);line-height:1.4;}
   .srcchip:hover{background:rgba(52,227,196,.2);}
-  .m.bot .tops{margin:6px 0 0;padding-left:18px;white-space:normal;} .m.bot .tops li{margin:3px 0;font-size:13.5px;}
-  .m.bot .tops .mt{color:var(--faint);font-size:11.5px;}
+  .m.bot .tops{margin:6px 0 8px;padding-left:18px;white-space:normal;} .m.bot .tops li{margin:5px 0;font-size:13.5px;line-height:1.45;}
+  .m.bot .tops .mt{display:block;color:var(--faint);font-family:var(--mono);font-size:10.5px;}
   .m .aiby{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--faint);}
   .m.bot a{color:var(--teal);}
-  /* narrower screens: the Field opens on demand, on top of the AISHA window */
+  .m.rich .ab-body{line-height:1.6;}
   @media (max-width:1099px){
     .rtf{right:22px;width:min(460px,95vw);z-index:101;}
     .rtf-back{display:flex;} .rtf-x{display:none;}
-    .rtf-card{flex-basis:min(288px,78vw);}
   }
-  @media (max-width:720px){ .rtf{bottom:0;right:0;width:100vw;height:90vh;border-radius:20px 20px 0 0;} }
+  @media (max-width:720px){ .rtf{bottom:0;right:0;width:100vw;height:90vh;border-radius:20px 20px 0 0;} .rs{padding:14px 13px 12px;} .tr,.pb{padding-left:24px;} .tr::before,.pb::before{width:17px;} }
 
   /* ---- ATTYA roadmap flowchart ---- */
   .rmap{display:flex;flex-direction:column;align-items:stretch;margin:2px 0 0;}
@@ -1022,7 +1071,7 @@
   <div class="reveal">
     <span class="eyebrow">Meet AISHA</span>
     <h2 style="margin-top:9px;">A guide that listens, and knows its limits</h2>
-    <p class="sec-sub">AISHA answers from NAHL's verified offline library, and for questions about a condition, clinical trials, research or medicines it also gathers live facts from free public medical databases - ClinicalTrials.gov, PubMed, Orphanet, MedlinePlus and the US FDA - laid out as cards in <strong>Aisha's Runtime Field</strong>. In <strong>Global mode</strong> (trusted operators) Google's Gemini turns those facts into a plain-language answer. If a source or the AI is unavailable, AISHA steps down gracefully and still gives you a useful, linked answer.</p>
+    <p class="sec-sub">AISHA answers from NAHL's verified offline library, and for questions about a condition, clinical trials, research or medicines it also gives you a short summary from Wikipedia, with links to the original sources. Full details - the MedlinePlus Genetics overview, every related trial on ClinicalTrials.gov and the latest PubMed publications - open beside it in <strong>Aisha's Runtime Field</strong>. In <strong>Global mode</strong> (trusted operators) Google's Gemini turns those facts into a plain-language answer. If a source or the AI is unavailable, AISHA steps down gracefully and still gives you a useful, linked answer.</p>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg><div><strong>Grounded &amp; linked.</strong> <span>Every live fact links back to its original source.</span></div></div>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg><div><strong>Safety first.</strong> <span>Crisis language routes to human help; no dosages or diagnoses.</span></div></div>
     <div class="feat"><svg viewBox="0 0 24 24"><path d="M4 7V5a2 2 0 012-2h12a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2v-2"/><path d="M2 12h9m0 0l-3-3m3 3l-3 3"/></svg><div><strong>No pop-ups.</strong> <span>Sign-in is never forced; notices live in the bell menu.</span></div></div>
@@ -1400,10 +1449,10 @@
 </section>
 <section class="rtf" id="rtf" aria-label="Aisha's Runtime Field">
   <div class="rtf-h"><span class="hex" style="width:30px;height:30px;font-size:13px;">F</span>
-    <div class="rtf-ht"><div class="ti">Aisha's Runtime Field</div><div class="rtf-sub">Live findings from trusted medical sources, linked to AISHA's answers</div></div>
+    <div class="rtf-ht"><div class="ti">Aisha's Runtime Field</div><div class="rtf-sub">Detailed overview Â· clinical trials Â· publications - linked to AISHA's answers</div></div>
     <button class="rtf-back" type="button" onclick="rtfClose()" aria-label="Back to AISHA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><span>AISHA</span></button>
     <button class="rtf-x" type="button" onclick="rtfHide()" aria-label="Hide Runtime Field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="rtf-body" id="rtfBody"><div class="rtf-empty" id="rtfEmpty"><strong>Nothing here yet.</strong> Ask AISHA about a condition, clinical trials, the latest research or a medicine - the live facts she finds will appear here as cards, and each source she mentions links to its card.</div></div>
+  <div class="rtf-body" id="rtfBody"><div class="rtf-empty" id="rtfEmpty"><strong>Nothing here yet.</strong> Ask AISHA about a condition, clinical trials, the latest research or a medicine. AISHA gives you a short summary in the chat; the full details appear here - a plain-language overview from MedlinePlus Genetics, every related clinical trial, and the latest publications from PubMed.</div></div>
 </section>
 
 <script>
@@ -1424,7 +1473,7 @@ function getKey(){ try{ return (localStorage.getItem('nahl_gk')||CONFIG.geminiKe
 function globalEligible(){ try{ if(sessionStorage.getItem('nahl_gses')!=='1') return false; var c=localStorage.getItem('nahl_gcode'); return !!(c && GCODE.test(c)); }catch(e){ return false; } }
 
 /* ---------- access gate ---------- */
-try{console.log('%cProject NAHL â€” build mytnahl-v4 (live data + runtime field)','color:#34E3C4;font-weight:700');}catch(e){}
+try{console.log('%cProject NAHL â€” build mytnahl-v5 (summary chat + vertical runtime field)','color:#34E3C4;font-weight:700');}catch(e){}
 function tryUnlock(){
   var el=document.getElementById('codeIn'); var v=((el&&el.value)||'').trim().toUpperCase();
   if(ACCESS.test(v) || EXTRA.has(v) || isGlobalCode(v)){
@@ -1658,19 +1707,20 @@ const NAHL=(function(){
       return {kind:'nomatch',text:NOMATCH[Math.floor(Math.random()*NOMATCH.length)]};
     }
     const c=b.hit;
-    return {kind:'hit',hitName:c.name,text:"Here's what NAHL's verified page on "+c.name+" says:\n\n"+c.what+"\n\nCommon signs: "+c.signs+"\n\nTreatment status: "+c.status+" (access varies).\n\nIn Pakistan: "+c.pk+"\n\nOpen the \""+c.name+"\" row in the Conditions table for the full page.",cites:c.src,dis:DIS};
+    return {kind:'hit',hit:c,hitName:c.name,text:"Here's what NAHL's verified page on "+c.name+" says:\n\n"+c.what+"\n\nCommon signs: "+c.signs+"\n\nTreatment status: "+c.status+" (access varies).\n\nIn Pakistan: "+c.pk+"\n\nOpen the \""+c.name+"\" row in the Conditions table for the full page.",cites:c.src,dis:DIS};
   }
   return {score,retrieve,gate,offline};
 })();
 /* ============================================================
-   AISHA core (mytnahl v4)
-   Option 1 - everyone: NAHL library + live free medical databases, shown as cards in Aisha's Runtime Field
-   Option 2 - MYTAI + own key: Gemini writes the answer from those facts (fast model chain, graceful fallback)
+   AISHA core (mytnahl v5)
+   Chat  : short summary (Wikipedia, else NAHL library) + NAHL verified notes + source link buttons
+   Field : MedlinePlus Genetics full details -> all related clinical trials -> all related PubMed publications
+   Option 2 (MYTAI + own key): Gemini writes the chat answer from the same facts
    ============================================================ */
 const SYS_LIMITS="You are AISHA, NAHL's warm, plain-spoken guide for families facing rare genetic disease in Pakistan and worldwide. "+
-"Answer from the FACTS provided (NAHL's verified library and live data from public medical databases); you may add well-established general medical knowledge only to explain them. "+
-"STYLE: open with a direct answer in the first sentence, then 2-6 short bullet points with the concrete details the facts support (name trials with status, phase and countries; name tests and treatments). "+
-"When a fact has a URL, link it in markdown like [title](url). Never invent trial names, IDs, statistics, dates, prices, links or sources. "+
+"Answer from the FACTS provided (NAHL's verified library, Wikipedia summary, MedlinePlus Genetics, ClinicalTrials.gov, PubMed, FDA label); you may add well-established general medical knowledge only to explain them. "+
+"STYLE: open with a direct 1-2 sentence answer, then 3-6 short bullet points with the concrete details the facts support (cause, inheritance, signs, treatment status; name trials with status and phase when asked about trials). "+
+"When a fact has a URL, you may link it in markdown like [title](url). Never invent trial names, IDs, statistics, dates, prices, links or sources. Keep it under 220 words. "+
 "SAFETY: general information only - never diagnose a specific person, never give medicine doses. End with ONE short line advising the reader to confirm with their doctor or clinical geneticist. "+
 "If the facts do not answer the question, say so honestly and suggest where to look. Be warm, clear, hopeful but honest.";
 
@@ -1682,6 +1732,7 @@ function renderRich(t){var h=esc(t);
   h=h.replace(/^\s*[-*]\s+/gm,'\u2022 ');
   h=h.replace(/\n/g,'<br>');
   return h;}
+function fmtN(n){return Number(n||0).toLocaleString('en-US');}
 
 /* ---------- "knowledge nectar" progress toast ---------- */
 var NECTAR_MSGS=["Gathering the knowledge nectar\u2026","Consulting trusted sources\u2026","Distilling the findings\u2026","Purifying the response\u2026"];
@@ -1694,10 +1745,11 @@ function nectarStop(){var m=document.getElementById('aishaProg');if(m){if(m._t)c
 
 /* ---------- live data core ---------- */
 const Core=(function(){
-  var TIMEOUT=7000, BUDGET=10000;                 /* per source / whole data stage (ms) */
-  var faults={down:{},timeout:{},aiDown:false,badKey:false};   /* used only by tests */
+  var TIMEOUT=8000, BUDGET=12000;
+  var faults={down:{},timeout:{},aiDown:false,badKey:false};
   var breaker={}, cache=new Map(), modelCool={};
-  function txt(s,n){s=String(s==null?'':s).replace(/\s+/g,' ').trim();n=n||160;return s.length>n?s.slice(0,n)+'\u2026':s;}
+  function clean(s){return String(s==null?'':s).replace(/\s+/g,' ').trim();}
+  function cut(s,n){s=clean(s);return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'\u2026':s;}
 
   async function get(src,url,asText,ms){
     var b=breaker[src];
@@ -1711,13 +1763,14 @@ const Core=(function(){
       var out=asText?await r.text():await r.json();
       breaker[src]={fails:0,until:0}; return out;
     }catch(e){
+      if(e&&e.status===404) throw e;               /* "not found" is an answer, not an outage */
       fail();
       throw {reason:(e&&e.name==='AbortError')?'timeout':(e&&e.reason)||'network or blocked',status:e&&e.status};
     }finally{clearTimeout(timer);}
   }
 
   /* ---- understanding the question ---- */
-  var STOP=/\b(what|whats|what's|is|are|was|the|a|an|of|for|in|on|about|latest|newest|recent|new|current|any|there|show|me|tell|please|clinical|trials?|recruiting|enrolling|research|studies|study|papers?|used|use|drug|medicine|medication|treatment|treatments|therapy|how|does|do|can|i|my|child|children|son|daughter|today|now|explain|info|information|give|find|list|define|meaning|mean|know|want|need|get|be|it|its|this|that|with|to|and|or)\b/gi;
+  var STOP=/\b(what|whats|what's|is|are|was|the|a|an|of|for|in|on|about|latest|newest|recent|new|current|any|there|show|me|tell|please|clinical|trials?|recruiting|enrolling|research|studies|study|papers?|publications?|used|use|drug|medicine|medication|treatment|treatments|therapy|how|does|do|can|i|my|child|children|son|daughter|today|now|explain|info|information|give|find|list|define|meaning|mean|know|want|need|get|be|it|its|this|that|with|to|and|or)\b/gi;
   function route(q){var s=q.toLowerCase();
     if(/\b(weather|forecast|temperature|rain|humidity)\b/.test(s)) return 'weather';
     if(/\b(trials?|recruiting|enrol+ing|clinicaltrials)\b/.test(s)) return 'trials';
@@ -1729,85 +1782,157 @@ const Core=(function(){
   function needsLive(q,r,kind){
     if(r!=='condition') return true;
     if(kind==='hit') return true;
-    if(kind!=='nomatch') return false;                       /* general / support / testing answers stay local */
+    if(kind!=='nomatch') return false;
     var t=term(q); return t.length>=4 && t.split(' ').length<=6 && /[a-z]{4,}/i.test(t);}
+  function words(s){return clean(s).toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>=4&&!/^(disease|syndrome|disorder|type|deficiency)$/.test(w);});}
 
-  /* ---- sources: each returns a card or null ---- */
-  var LABEL={trials:'ClinicalTrials.gov',pubmed:'PubMed',mydisease:'MyDisease.info',orphanet:'Orphanet',medlineplus:'MedlinePlus',openfda:'US FDA',weather:'Open-Meteo'};
+  /* MedlinePlus Genetics page names that differ from the NAHL library name */
+  var MP_ALIAS={'duchenne muscular dystrophy':'duchenne-and-becker-muscular-dystrophy','hereditary tyrosinemia type 1':'tyrosinemia','glycogen storage disease i':'glycogen-storage-disease-type-i',
+    'g6pd deficiency':'glucose-6-phosphate-dehydrogenase-deficiency','congenital adrenal hyperplasia':'21-hydroxylase-deficiency','mps i':'mucopolysaccharidosis-type-i',
+    'adrenoleukodystrophy':'x-linked-adrenoleukodystrophy','hemophilia a':'hemophilia','hemophilia b':'hemophilia','tuberous sclerosis':'tuberous-sclerosis-complex',
+    'edwards syndrome':'trisomy-18','patau syndrome':'trisomy-13','sickle cell disease':'sickle-cell-disease','leber congenital amaurosis':'leber-congenital-amaurosis',
+    'severe combined immunodeficiency':'severe-combined-immunodeficiency','adhd':'attention-deficit-hyperactivity-disorder','pku':'phenylketonuria'};
+  function slug(s){return clean(s).toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-');}
+
+  /* turn a Jina markdown rendering of a MedlinePlus Genetics page into named sections (full text, no cutting) */
+  function parseMedline(md){
+    var body=md.replace(/^[\s\S]*?Markdown Content:\s*/,'');
+    var lines=body.split('\n'), out=[];
+    for(var i=0;i<lines.length;i++){            /* setext headings -> ATX */
+      var nx=lines[i+1]||'';
+      if(lines[i].trim()&&/^\s*(=+|-{3,})\s*$/.test(nx)){out.push((nx.trim()[0]==='='?'# ':'## ')+lines[i].trim());i++;}
+      else out.push(lines[i]);}
+    var secs=[],cur=null;
+    out.forEach(function(l){var h=l.match(/^\s*(#{1,4})\s+(.*?)\s*#*\s*$/);
+      if(h){cur={h:h[2].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim(),lv:h[1].length,lines:[]};secs.push(cur);}
+      else if(cur) cur.lines.push(l);});
+    var WANT=[['Description',/^description$/i],['Frequency',/^frequency$/i],['Causes',/^causes$/i],['Inheritance',/^inheritance$/i],['Other names',/^other names/i]];
+    var picked=[];
+    WANT.forEach(function(w){var s=secs.find(function(x){return w[1].test(x.h);}); if(!s) return;
+      var paras=[],items=[];
+      s.lines.join('\n').split(/\n\s*\n/).forEach(function(blk){
+        var buf=[];
+        blk.split('\n').forEach(function(ln){
+          var t=ln.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/\*\*|__/g,'').trim();
+          if(!t) return;
+          if(/^[*\-+]\s+/.test(t)) items.push(t.replace(/^[*\-+]\s+/,'')); else buf.push(t);});
+        if(buf.length) paras.push(buf.join(' '));});
+      paras=paras.filter(function(p){return p.length>25;});
+      if(paras.length||items.length) picked.push({h:w[0],paras:paras,items:items.slice(0,24)});});
+    return picked;}
+
+  /* ---- sources ---- */
+  var LABEL={wiki:'Wikipedia',trials:'ClinicalTrials.gov',pubmed:'PubMed',orphanet:'Orphanet',medlineplus:'MedlinePlus Genetics',openfda:'US FDA',weather:'Open-Meteo'};
+  var STATUS_GROUP={RECRUITING:'open',NOT_YET_RECRUITING:'open',ENROLLING_BY_INVITATION:'open',ACTIVE_NOT_RECRUITING:'active',COMPLETED:'done',TERMINATED:'stopped',WITHDRAWN:'stopped',SUSPENDED:'stopped'};
+  var GROUP_ORDER={open:0,active:1,done:2,stopped:3,other:4};
   var SRC={
-    trials:async function(t){
-      var base='https://clinicaltrials.gov/api/v2/studies?query.cond='+encodeURIComponent(t)+'&pageSize=6&sort=LastUpdatePostDate%3Adesc';
-      var d; try{d=await get('trials',base+'&filter.overallStatus=RECRUITING,NOT_YET_RECRUITING');}
-      catch(e){if(e.status===400)d=await get('trials',base);else throw e;}
-      var st=d.studies||[]; if(!st.length) return null;
-      return {id:'trials',title:'Clinical trials',items:st.map(function(z){var p=z.protocolSection||{},id=p.identificationModule||{},s=p.statusModule||{},de=p.designModule||{},lc=p.contactsLocationsModule||{};
-        var c=[];(lc.locations||[]).forEach(function(l){if(l.country&&c.indexOf(l.country)<0)c.push(l.country);});
-        return {text:txt(id.briefTitle,120),meta:id.nctId+' \u00b7 '+(s.overallStatus||'').replace(/_/g,' ').toLowerCase()+' \u00b7 phase '+((de.phases||[]).join('/').replace(/PHASE/g,'')||'n/a')+(c.length?' \u00b7 '+c.slice(0,4).join(', '):''),url:'https://clinicaltrials.gov/study/'+id.nctId};}),
-        more:{label:'All trials on ClinicalTrials.gov',url:'https://clinicaltrials.gov/search?cond='+encodeURIComponent(t)}};},
-    pubmed:async function(t){
-      var s=await get('pubmed','https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=5&sort=pub_date&term='+encodeURIComponent(t));
-      var ids=(s.esearchresult||{}).idlist||[]; if(!ids.length) return null;
-      var d=await get('pubmed','https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(','));
-      var r=d.result||{};
-      return {id:'pubmed',title:'Latest research',items:ids.map(function(i){var a=r[i]||{};return {text:txt(a.title,130),meta:(a.pubdate||'')+(a.source?' \u00b7 '+a.source:''),url:'https://pubmed.ncbi.nlm.nih.gov/'+i+'/'};}).filter(function(x){return x.text;}),
-        more:{label:'More on PubMed',url:'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t)+'&sort=date'}};},
-    mydisease:async function(t){
-      var d=await get('mydisease','https://mydisease.info/v1/query?size=3&fields=mondo.label,mondo.definition,disease_ontology.def,disease_ontology.name&q='+encodeURIComponent(t));
-      var h=(d.hits||[]).filter(function(x){return x.mondo||x.disease_ontology;}); if(!h.length) return null;
-      return {id:'mydisease',title:'Disease facts (Mondo)',items:h.map(function(x){var m=x.mondo||{},o=x.disease_ontology||{};var def=m.definition||o.def||'';if(Array.isArray(def))def=def[0];
-        return {text:(m.label||o.name||x._id)+(def?': '+txt(String(def).replace(/\[.*?\]/g,'').replace(/^"|"$/g,''),220):''),meta:x._id,url:'https://monarchinitiative.org/'+x._id};})};},
+    wiki:async function(t){
+      var s=await get('wiki','https://en.wikipedia.org/w/api.php?action=query&list=search&srnamespace=0&srlimit=3&format=json&origin=*&srsearch='+encodeURIComponent(t));
+      var hits=((s.query||{}).search)||[], tw=words(t);
+      var pick=hits.find(function(h){var hw=words(h.title);return tw.some(function(w){return hw.indexOf(w)>=0;});})||(tw.length?null:hits[0]);
+      if(!pick) return null;
+      var d=await get('wiki','https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(pick.title.replace(/ /g,'_')));
+      if(!d||d.type==='disambiguation'||!d.extract) return null;
+      return {id:'wiki',chatOnly:true,title:d.title,desc:d.description||'',extract:clean(d.extract),url:((d.content_urls||{}).desktop||{}).page||('https://en.wikipedia.org/wiki/'+encodeURIComponent(d.title.replace(/ /g,'_')))};},
     orphanet:async function(t){
       var d=await get('orphanet','https://api.orphadata.com/rd-cross-referencing/orphacodes/names/'+encodeURIComponent(t)+'?lang=en');
       var res=((d.data||{}).results)||d.results||[]; if(!Array.isArray(res)) res=[res];
-      var items=res.slice(0,3).map(function(x){var code=x.ORPHAcode||x.orphacode;var name=x['Preferred term']||x.preferredTerm||x.name;
-        return name?{text:name+(code?' (ORPHA:'+code+')':''),meta:[x.Typology,x.Status].filter(Boolean).join(' \u00b7 '),url:code?'https://www.orpha.net/en/disease/detail/'+code:'https://www.orpha.net'}:null;}).filter(Boolean);
-      if(!items.length) return null;
-      return {id:'orphanet',title:'Rare disease reference',items:items,more:{label:'Search Orphanet',url:'https://www.orpha.net/en/disease/search?search='+encodeURIComponent(t)}};},
-    medlineplus:async function(t){
-      var slug=t.toLowerCase().replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-'); if(!slug) return null;
-      var page='https://medlineplus.gov/genetics/condition/'+slug+'/';
-      var md=await get('medlineplus','https://r.jina.ai/'+page,true,8000);
-      if(md.length<500||/page not found|404 not found/i.test(md.slice(0,800))) return null;
-      var paras=md.split(/\n+/).map(function(l){return l.trim();}).filter(function(l){return l.length>120&&!/^(Title|URL Source|Markdown Content|Published Time|\[|!\[|\*|#)/.test(l);});
-      if(!paras.length) return null;
-      return {id:'medlineplus',title:'Plain-language overview',items:paras.slice(0,3).map(function(p){return {text:txt(p.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1'),330)};}),more:{label:'Read the full page on MedlinePlus',url:page}};},
+      var x=res[0]; if(!x) return null; var code=x.ORPHAcode||x.orphacode, name=x['Preferred term']||x.preferredTerm||x.name;
+      if(!code) return null;
+      return {id:'orphanet',chatOnly:true,code:code,name:name,url:'https://www.orpha.net/en/disease/detail/'+code};},
+    medlineplus:async function(t,q,ctx){
+      async function tryPage(sl){
+        if(!sl) return null; var page='https://medlineplus.gov/genetics/condition/'+sl+'/';
+        var md; try{md=await get('medlineplus','https://r.jina.ai/'+page,true,9000);}catch(e){if(e.status===404||e.status===422)return null;throw e;}
+        if(md.length<400||/page not found|404 not found|we can.t find/i.test(md.slice(0,1500))) return null;
+        var secs=parseMedline(md); if(!secs.length||!secs.some(function(s){return s.h==='Description';})) return null;
+        var tm=md.match(/^Title:\s*(.+)$/m); var title=tm?tm[1].replace(/\s*[:|-]\s*MedlinePlus.*$/i,'').trim():t;
+        return {id:'medlineplus',title:title,secs:secs,url:page};}
+      var first=MP_ALIAS[clean(t).toLowerCase().replace(/\s*\(.*?\)/g,'')]||slug(t);
+      var r=await tryPage(first); if(r) return r;
+      var w=null; try{w=await ctx.wiki;}catch(e){}
+      if(w&&w.title&&slug(w.title)!==first) r=await tryPage(slug(w.title));
+      return r;},
+    trials:async function(t,q){
+      var F='&fields=NCTId,BriefTitle,OverallStatus,Phase,LeadSponsorName,InterventionName,LocationCountry,StartDate,LastUpdatePostDate,EnrollmentCount';
+      var base='https://clinicaltrials.gov/api/v2/studies?countTotal=true&pageSize=40&query.cond='+encodeURIComponent(t);
+      var d; try{d=await get('trials',base+F+'&sort=LastUpdatePostDate%3Adesc');}catch(e){if(e.status===400)d=await get('trials',base);else throw e;}
+      var st=d.studies||[]; if(!st.length) return null;
+      var items=st.map(function(z,ix){var p=z.protocolSection||{},id=p.identificationModule||{},s=p.statusModule||{},de=p.designModule||{},lc=p.contactsLocationsModule||{},sp=(p.sponsorCollaboratorsModule||{}).leadSponsor||{},ai=p.armsInterventionsModule||{};
+        var c=[];(lc.locations||[]).forEach(function(l){if(l.country&&c.indexOf(l.country)<0)c.push(l.country);});
+        var iv=[];(ai.interventions||[]).forEach(function(v){if(v.name&&iv.indexOf(v.name)<0)iv.push(v.name);});
+        var stt=s.overallStatus||'UNKNOWN';
+        return {nct:id.nctId,title:id.briefTitle||id.nctId,status:stt,group:STATUS_GROUP[stt]||'other',phase:((de.phases||[]).join(' / ').replace(/PHASE/g,'Phase ').replace(/EARLY_Phase 1/,'Early phase 1').replace(/NA/,'N/A'))||'',
+          sponsor:sp.name||'',interventions:iv.slice(0,4),countries:c,start:(s.startDateStruct||{}).date||'',updated:(s.lastUpdatePostDateStruct||{}).date||'',enroll:((de.enrollmentInfo||{}).count)||'',ix:ix,
+          url:'https://clinicaltrials.gov/study/'+id.nctId};});
+      items.sort(function(a,b){return (GROUP_ORDER[a.group]-GROUP_ORDER[b.group])||(a.ix-b.ix);});
+      return {id:'trials',title:'Clinical trials',total:d.totalCount||items.length,items:items,openCount:items.filter(function(x){return x.group==='open';}).length,
+        preferOpen:/recruit|enrol|join|open/i.test(q),more:{label:'See all on ClinicalTrials.gov',url:'https://clinicaltrials.gov/search?cond='+encodeURIComponent(t)}};},
+    pubmed:async function(t){
+      var E='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/';
+      var s=await get('pubmed',E+'esearch.fcgi?db=pubmed&retmode=json&retmax=25&sort=pub_date&term='+encodeURIComponent('"'+t+'"[tiab]'));
+      var es=s.esearchresult||{}, ids=es.idlist||[], total=+es.count||0;
+      if(!ids.length){s=await get('pubmed',E+'esearch.fcgi?db=pubmed&retmode=json&retmax=25&sort=pub_date&term='+encodeURIComponent(t));es=s.esearchresult||{};ids=es.idlist||[];total=+es.count||0;}
+      if(!ids.length) return null;
+      var d=await get('pubmed',E+'esummary.fcgi?db=pubmed&retmode=json&id='+ids.join(','));
+      var r=d.result||{};
+      var items=ids.map(function(i){var a=r[i]||{};var au=(a.authors||[]).map(function(x){return x.name;}).filter(Boolean);
+        var pt=(a.pubtype||[]).filter(function(x){return /review|clinical trial|case report|meta-analysis|guideline/i.test(x);});
+        return {pmid:i,title:clean(a.title).replace(/\.$/,''),authors:au.length>3?au.slice(0,3).join(', ')+' et al.':au.join(', '),journal:a.fulljournalname||a.source||'',date:a.pubdate||'',types:pt.slice(0,2),url:'https://pubmed.ncbi.nlm.nih.gov/'+i+'/'};}).filter(function(x){return x.title;});
+      return {id:'pubmed',title:'Publications',total:total,items:items,more:{label:'See all on PubMed',url:'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(t)+'&sort=date'}};},
     openfda:async function(t){
       var w=t.split(' ')[0]; if(!w) return null;
       var d; try{d=await get('openfda','https://api.fda.gov/drug/label.json?limit=1&search=openfda.generic_name:%22'+encodeURIComponent(w)+'%22');}
       catch(e){if(e.status===404)d=await get('openfda','https://api.fda.gov/drug/label.json?limit=1&search='+encodeURIComponent(w));else throw e;}
       var r=(d.results||[])[0]; if(!r) return null; var o=r.openfda||{};
-      var use=(r.indications_and_usage||[''])[0].replace(/^\s*1\s*INDICATIONS\s*(AND|&)\s*USAGE\s*/i,'');
-      return {id:'openfda',title:'Medicine label',items:[{text:(((o.brand_name||[''])[0]+' ('+(o.generic_name||[''])[0]+')').trim())+': '+txt(use,320),meta:'Official US label - information, not a prescription',url:o.spl_set_id?'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid='+o.spl_set_id[0]:'https://open.fda.gov'}]};},
+      function sec(k){return clean((r[k]||[''])[0]).replace(/^\d+(\.\d+)?\s+[A-Z &]{4,}?\s(?=[A-Z][a-z])/,'');}
+      var parts=[['What it is used for',sec('indications_and_usage')],['Boxed warning',sec('boxed_warning')],['Warnings',cut(sec('warnings_and_cautions')||sec('warnings'),900)]].filter(function(x){return x[1];});
+      return {id:'openfda',title:'Medicine label',name:((o.brand_name||[''])[0]+' ('+(o.generic_name||[''])[0]+')').trim(),parts:parts,
+        url:o.spl_set_id?'https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid='+o.spl_set_id[0]:'https://open.fda.gov'};},
     weather:async function(t,q){
       var c=city(q); if(!c) return null;
       var g=await get('weather','https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(c));
       var L=(g.results||[])[0]; if(!L) return null;
       var w=await get('weather','https://api.open-meteo.com/v1/forecast?latitude='+L.latitude+'&longitude='+L.longitude+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&forecast_days=3&timezone=auto');
       var cu=w.current||{},dy=w.daily||{};
-      var items=[{text:'Now in '+L.name+', '+(L.country||'')+': '+cu.temperature_2m+'\u00b0C (feels like '+cu.apparent_temperature+'\u00b0C), humidity '+cu.relative_humidity_2m+'%, wind '+cu.wind_speed_10m+' km/h'}];
-      (dy.time||[]).forEach(function(d,i){items.push({text:d+': high '+dy.temperature_2m_max[i]+'\u00b0C, low '+dy.temperature_2m_min[i]+'\u00b0C'});});
-      return {id:'weather',title:'Weather',items:items,more:{label:'Open-Meteo forecast',url:'https://open-meteo.com/'}};}
+      return {id:'weather',title:'Weather',place:L.name+(L.country?', '+L.country:''),now:cu.temperature_2m+'\u00b0C (feels like '+cu.apparent_temperature+'\u00b0C), humidity '+cu.relative_humidity_2m+'%, wind '+cu.wind_speed_10m+' km/h',
+        days:(dy.time||[]).map(function(d,i){return {d:d,hi:dy.temperature_2m_max[i],lo:dy.temperature_2m_min[i]};}),url:'https://open-meteo.com/'};}
   };
-  var PLAN={weather:['weather'],trials:['trials','mydisease'],research:['pubmed','trials'],drug:['openfda','pubmed'],condition:['medlineplus','orphanet','mydisease','trials','pubmed']};
+  var PLAN={weather:['weather'],trials:['trials','wiki'],research:['pubmed','trials','wiki'],drug:['openfda','wiki','pubmed'],condition:['wiki','medlineplus','orphanet','trials','pubmed']};
+  var ORDER=['medlineplus','openfda','weather','trials','pubmed'];
 
   async function gather(q,kbName){
     var t0=performance.now(), r=route(q);
     var t=(kbName&&r!=='weather'&&r!=='drug')?kbName.replace(/\(.*?\)/g,'').trim():term(q);
     var key=r+'|'+t.toLowerCase();
-    if(cache.has(key)&&Date.now()-cache.get(key).at<600000){var c=cache.get(key).v;return Object.assign({},c,{fromCache:true,ms:Math.round(performance.now()-t0)});}
-    var plan=PLAN[r];
-    var jobs=plan.map(function(id){return SRC[id](t,q).then(function(card){return {id:id,card:card};},function(e){return {id:id,err:e};});});
+    if(cache.has(key)&&Date.now()-cache.get(key).at<600000){return Object.assign({},cache.get(key).v,{fromCache:true,ms:Math.round(performance.now()-t0)});}
+    var plan=PLAN[r], ctx={}, P={};
+    plan.forEach(function(id){P[id]=Promise.resolve().then(function(){return SRC[id](t,q,ctx);});});
+    ctx.wiki=P.wiki||Promise.resolve(null);
+    var jobs=plan.map(function(id){return P[id].then(function(v){return {id:id,v:v};},function(e){return {id:id,err:e};});});
     var settled=await Promise.race([Promise.all(jobs),new Promise(function(res){setTimeout(function(){res(null);},BUDGET);})]);
     if(!settled) settled=plan.map(function(id){return {id:id,err:{reason:'over time budget'}};});
-    var out={route:r,term:t,cards:[],failed:[],ms:0,fromCache:false};
-    settled.forEach(function(x){if(x.card&&x.card.items&&x.card.items.length){x.card.src=LABEL[x.id];out.cards.push(x.card);}else if(x.err&&!x.err.skipped)out.failed.push(LABEL[x.id]+': '+x.err.reason);});
+    var out={route:r,term:t,wiki:null,orpha:null,sections:[],failed:[],ms:0,fromCache:false};
+    settled.forEach(function(x){
+      if(x.v){ if(x.id==='wiki')out.wiki=x.v; else if(x.id==='orphanet')out.orpha=x.v; else{x.v.src=LABEL[x.id];out.sections.push(x.v);} }
+      else if(x.err&&!x.err.skipped) out.failed.push(LABEL[x.id]+': '+x.err.reason);});
+    var ord=r==='research'?['pubmed','trials']:ORDER;
+    out.sections.sort(function(a,b){return ord.indexOf(a.id)-ord.indexOf(b.id);});
     out.ms=Math.round(performance.now()-t0);
-    if(out.cards.length) cache.set(key,{at:Date.now(),v:out});
+    if(out.sections.length||out.wiki) cache.set(key,{at:Date.now(),v:out});
     return out;}
+  function sec(data,id){return data&&data.sections.find(function(s){return s.id===id;});}
 
-  function factsText(cards){return cards.map(function(c){return c.src+' - '+c.title+':\n'+c.items.map(function(i){return '- '+i.text+(i.meta?' ('+i.meta+')':'')+(i.url?' <'+i.url+'>':'');}).join('\n');}).join('\n\n').slice(0,4500);}
+  function factsText(data){var f=[];
+    if(data.wiki) f.push('WIKIPEDIA ('+data.wiki.title+') <'+data.wiki.url+'>:\n'+data.wiki.extract);
+    var mp=sec(data,'medlineplus'); if(mp) f.push('MEDLINEPLUS GENETICS <'+mp.url+'>:\n'+mp.secs.map(function(s){return s.h+': '+cut(s.paras.join(' ')+(s.items.length?' '+s.items.join('; '):''),700);}).join('\n'));
+    var fd=sec(data,'openfda'); if(fd) f.push('FDA LABEL '+fd.name+' <'+fd.url+'>:\n'+fd.parts.map(function(p){return p[0]+': '+cut(p[1],600);}).join('\n'));
+    var wx=sec(data,'weather'); if(wx) f.push('WEATHER '+wx.place+': now '+wx.now+'; '+wx.days.map(function(d){return d.d+' '+d.lo+'-'+d.hi+'C';}).join('; '));
+    var tr=sec(data,'trials'); if(tr) f.push('CLINICALTRIALS.GOV ('+tr.total+' total, '+tr.openCount+' open of the '+tr.items.length+' shown):\n'+tr.items.slice(0,8).map(function(i){return '- '+i.title+' ('+i.nct+', '+i.status.replace(/_/g,' ').toLowerCase()+(i.phase?', '+i.phase:'')+(i.countries.length?', '+i.countries.slice(0,4).join('/'):'')+') <'+i.url+'>';}).join('\n'));
+    var pm=sec(data,'pubmed'); if(pm) f.push('PUBMED ('+pm.total+' total):\n'+pm.items.slice(0,8).map(function(i){return '- '+i.title+' ('+i.journal+', '+i.date+') <'+i.url+'>';}).join('\n'));
+    return f.join('\n\n').slice(0,7000);}
 
-  /* ---- Gemini chain: fastest-proven model first, skip busy models for 5 min ---- */
+  /* ---- Gemini chain ---- */
   var MODELS=['gemini-3.1-flash-lite','gemini-2.5-flash','gemini-3.5-flash','gemini-flash-latest'];
   async function write(key,q,facts){
     if(faults.aiDown) throw {reason:'AI unavailable (test)'};
@@ -1819,7 +1944,7 @@ const Core=(function(){
       var ctl=new AbortController(), timer=setTimeout(function(){ctl.abort();},12000);
       try{
         var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(k),{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({system_instruction:{parts:[{text:SYS_LIMITS}]},contents:[{role:'user',parts:[{text:'QUESTION: '+q+'\n\nFACTS:\n'+(facts||'(no matching facts found)')}]}],generationConfig:{temperature:0.35,maxOutputTokens:1400}})});
+          body:JSON.stringify({system_instruction:{parts:[{text:SYS_LIMITS}]},contents:[{role:'user',parts:[{text:'QUESTION: '+q+'\n\nFACTS:\n'+(facts||'(no matching facts found)')}]}],generationConfig:{temperature:0.35,maxOutputTokens:1200}})});
         if(r.status===400||r.status===401||r.status===403){var em='';try{em=((await r.json()).error||{}).message||'';}catch(_){}
           if(/api key|permission|unauthori|not valid/i.test(em)||r.status!==400) throw {reason:'key rejected',keyRejected:true};
           log.push(m+': HTTP 400');continue;}
@@ -1834,7 +1959,7 @@ const Core=(function(){
     }
     throw {reason:'all models busy',log:log};}
 
-  return {route:route,term:term,city:city,needsLive:needsLive,gather:gather,write:write,factsText:factsText,
+  return {route:route,term:term,city:city,needsLive:needsLive,gather:gather,write:write,factsText:factsText,sec:sec,parseMedline:parseMedline,
     faults:faults,breaker:breaker,cache:cache,modelCool:modelCool,MODELS:MODELS,
     reset:function(){faults.down={};faults.timeout={};faults.aiDown=false;faults.badKey=false;[breaker,modelCool].forEach(function(o){for(var k in o)delete o[k];});cache.clear();}};
 })();
@@ -1844,14 +1969,14 @@ window.Core=Core;
 const panel=document.getElementById('panel'),msgs=document.getElementById('msgs'),input=document.getElementById('chatInput');
 function userMsg(t){const m=document.createElement('div');m.className='m user';m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;}
 function note(t){const m=document.createElement('div');m.className='m note';m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;}
-function bot(r){const m=document.createElement('div');m.className='m bot'+(r.cls?' '+r.cls:'');m.textContent=r.text;
+function bot(r){const m=document.createElement('div');m.className='m bot'+(r.cls?' '+r.cls:'');m.textContent=r.text||'';
   if(r.cites&&r.cites.length){const c=document.createElement('div');c.className='cites';c.innerHTML='Sources: '+r.cites.map(s=>esc(s[0])+'<span class="c">'+esc(s[1])+'</span>').join(' ');m.appendChild(c);}
   if(r.dis){const d=document.createElement('div');d.className='dis';d.textContent=r.dis;m.appendChild(d);}
   msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m;}
 function showStart(m){try{msgs.scrollTop+=m.getBoundingClientRect().top-msgs.getBoundingClientRect().top-8;}catch(e){}}
 function openChat(q){panel.classList.add('open');var _f=document.getElementById('fab');if(_f)_f.style.display='none';
   if(!msgs.children.length){bot({text:"Assalaam-o-Alaikum. I'll help you understand a diagnosis in plain words and point you toward trusted help from resources around the globe."});
-    note("For questions about conditions, trials, research or medicines I also check free public medical databases. Only your search words are sent - please don't type names or personal details.");}
+    note("For questions about conditions, trials, research or medicines I also check trusted public sources (Wikipedia, MedlinePlus, ClinicalTrials.gov, PubMed). Only your search words are sent - please don't type names or personal details.");}
   rtfSync();
   if(q){ask(q);} else input.focus();}
 function closeChat(){panel.classList.remove('open');rtf.classList.remove('open');rtfSync();var _f=document.getElementById('fab');if(_f)_f.style.display='flex';}
@@ -1861,7 +1986,7 @@ const rtf=document.getElementById('rtf'),rtfBody=document.getElementById('rtfBod
 var rtfRuns=0, rtfUserHidden=false;
 const RTF_WIDE=window.matchMedia('(min-width:1100px)');
 function rtfIsWide(){return RTF_WIDE.matches;}
-function rtfSync(){                                  /* wide screens: Field sits beside AISHA; narrow: opens on demand */
+function rtfSync(){
   var open=panel.classList.contains('open');
   if(rtfIsWide()){ rtf.classList.toggle('open',open&&!rtfUserHidden); }
   else if(!open){ rtf.classList.remove('open'); }
@@ -1872,34 +1997,84 @@ function rtfHide(){rtfUserHidden=true;rtf.classList.remove('open');rtfSync();}
 function rtfClose(){rtf.classList.remove('open');rtfSync();if(!rtfIsWide())input.focus();}
 function rtfToggle(){if(rtf.classList.contains('open'))rtfHide();else rtfOpen();}
 if(RTF_WIDE.addEventListener)RTF_WIDE.addEventListener('change',rtfSync);else if(RTF_WIDE.addListener)RTF_WIDE.addListener(rtfSync);
+
+var A=function(u,t,cls){return '<a'+(cls?' class="'+cls+'"':'')+' href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';};
+var STATUS_LABEL={open:'Open',active:'Active',done:'Completed',stopped:'Stopped',other:'Other'};
+function secTitle(s){return {medlineplus:'Detailed overview',openfda:'Medicine label',weather:'Weather',trials:'Clinical trials',pubmed:'Publications'}[s.id]||s.title;}
+function secCount(s){return s.id==='trials'||s.id==='pubmed'?(s.items.length<s.total?s.items.length+' of '+fmtN(s.total):fmtN(s.total)):'';}
+function renderSection(s,runId){
+  var h='<div class="rs k-'+s.id+'" id="rtf-'+runId+'-'+s.id+'"><div class="rs-h"><div><div class="rs-t">'+esc(secTitle(s))+(secCount(s)?' <span class="rs-n">'+secCount(s)+'</span>':'')+'</div><div class="rs-src">'+esc(s.src)+'</div></div>';
+  if(s.id==='trials'){
+    var g={all:s.items.length,open:0,active:0,done:0,stopped:0}; s.items.forEach(function(i){if(g[i.group]!=null)g[i.group]++;});
+    var def=(s.preferOpen&&g.open)?'open':'all';
+    h+='<div class="rs-f" role="group" aria-label="Filter trials">'+['all','open','active','done','stopped'].filter(function(k){return k==='all'||g[k];}).map(function(k){return '<button type="button" data-f="'+k+'" class="'+(k===def?'on':'')+'">'+(k==='all'?'All':STATUS_LABEL[k])+' <span>'+g[k]+'</span></button>';}).join('')+'</div></div>';
+    h+='<ol class="tr-list" data-f="'+def+'">'+s.items.map(function(i){
+      return '<li class="tr g-'+i.group+'"><div class="tr-top"><span class="st st-'+i.group+'">'+esc(i.status.replace(/_/g,' ').toLowerCase())+'</span>'+(i.phase?'<span class="ph-b">'+esc(i.phase)+'</span>':'')+(i.countries.indexOf('Pakistan')>=0?'<span class="pk-b">Pakistan site</span>':'')+'</div>'+
+        A(i.url,esc(i.title),'tr-t')+
+        (i.interventions.length?'<div class="tr-i"><b>Testing:</b> '+esc(i.interventions.join(', '))+'</div>':'')+
+        '<div class="tr-m">'+[i.nct,i.sponsor,i.countries.length?(i.countries.slice(0,5).join(', ')+(i.countries.length>5?' +'+(i.countries.length-5):'')):'',i.enroll?i.enroll+' participants':'',i.start?'started '+i.start:'',i.updated?'updated '+i.updated:''].filter(Boolean).map(esc).join(' \u00b7 ')+'</div></li>';}).join('')+'</ol>';
+  } else if(s.id==='pubmed'){
+    h+='</div><ol class="pb-list">'+s.items.map(function(i){
+      return '<li class="pb">'+A(i.url,esc(i.title),'pb-t')+(i.types.length?' '+i.types.map(function(t){return '<span class="pt-b">'+esc(t)+'</span>';}).join(' '):'')+
+        '<div class="pb-a">'+esc(i.authors)+'</div><div class="pb-m">'+esc([i.journal,i.date,'PMID '+i.pmid].filter(Boolean).join(' \u00b7 '))+'</div></li>';}).join('')+'</ol>';
+  } else if(s.id==='medlineplus'){
+    h+='</div><div class="mp"><div class="mp-name">'+esc(s.title)+'</div>'+s.secs.map(function(x){
+      return '<div class="mp-s"><h4>'+esc(x.h)+'</h4>'+x.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+(x.items.length?'<ul class="'+(x.h==='Other names'?'mp-tags':'mp-ul')+'">'+x.items.map(function(it){return '<li>'+esc(it)+'</li>';}).join('')+'</ul>':'')+'</div>';}).join('')+'</div>';
+  } else if(s.id==='openfda'){
+    h+='</div><div class="mp"><div class="mp-name">'+esc(s.name)+'</div>'+s.parts.map(function(p){return '<div class="mp-s"><h4>'+esc(p[0])+'</h4><p>'+esc(p[1])+'</p></div>';}).join('')+'<p class="rs-note">Official US label - information only, not a prescription. Always follow your own doctor.</p></div>';
+  } else if(s.id==='weather'){
+    h+='</div><div class="mp"><div class="mp-name">'+esc(s.place)+'</div><p>Now: '+esc(s.now)+'</p><ul class="mp-ul">'+s.days.map(function(d){return '<li>'+esc(d.d)+': high '+d.hi+'\u00b0C, low '+d.lo+'\u00b0C</li>';}).join('')+'</ul></div>';
+  }
+  var more=s.more||(s.url?{label:'Open the original on '+s.src,url:s.url}:null);
+  if(more) h+='<div class="rs-more">'+A(more.url,esc(more.label)+' \u2197')+'</div>';
+  return h+'</div>';}
 function rtfAdd(question,data,modeLabel){
   rtfRuns++; var runId='r'+rtfRuns;
   var empty=document.getElementById('rtfEmpty'); if(empty) empty.remove();
-  [].forEach.call(rtfBody.querySelectorAll('.rtf-run.new'),function(x){x.classList.remove('new');});
-  var run=document.createElement('div'); run.className='rtf-run new'; run.id='rtf-'+runId;
-  var h='<div class="rtf-q">'+esc(question)+'</div><div class="rtf-meta">'+data.cards.length+' source'+(data.cards.length===1?'':'s')+' \u00b7 '+(data.fromCache?'from memory':data.ms+' ms')+' \u00b7 searched "'+esc(data.term)+'" \u00b7 '+esc(modeLabel)+' \u00b7 '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</div>';
-  if(data.failed.length) h+='<div class="rtf-fail">not reachable right now: '+esc(data.failed.join(' \u00b7 '))+'</div>';
-  h+='<div class="rtf-strip">'+data.cards.map(function(c){
-    return '<article class="rtf-card k-'+c.id+'" id="rtf-'+runId+'-'+c.id+'"><div class="rtf-ch"><span>'+esc(c.src)+'</span><span>'+esc(c.title)+'</span></div><ul>'+
-      c.items.map(function(i){return '<li>'+(i.url?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(i.text)+'</a>':esc(i.text))+(i.meta?'<span class="mt">'+esc(i.meta)+'</span>':'')+'</li>';}).join('')+
-      '</ul>'+(c.more?'<a class="rtf-more" href="'+esc(c.more.url)+'" target="_blank" rel="noopener noreferrer">'+esc(c.more.label)+' \u2197</a>':'')+'</article>';}).join('')+'</div>';
+  [].forEach.call(rtfBody.querySelectorAll('details.rtf-run'),function(x){x.open=false;x.classList.remove('new');});
+  var run=document.createElement('details'); run.className='rtf-run new'; run.id='rtf-'+runId; run.open=true;
+  var h='<summary><span class="rq">'+esc(question)+'</span><span class="rm">'+data.sections.length+' section'+(data.sections.length===1?'':'s')+' \u00b7 '+(data.fromCache?'from memory':(data.ms/1000).toFixed(1)+' s')+' \u00b7 '+esc(modeLabel)+' \u00b7 '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+'</span></summary>';
+  h+='<nav class="rtf-nav">'+data.sections.map(function(s){return '<button type="button" data-go="rtf-'+runId+'-'+s.id+'">'+esc(secTitle(s))+(secCount(s)?' <span>'+fmtN(s.total)+'</span>':'')+'</button>';}).join('')+'</nav>';
+  if(data.failed.length) h+='<div class="rtf-fail">Not reachable right now: '+esc(data.failed.join(' \u00b7 '))+'</div>';
+  h+=data.sections.map(function(s){return renderSection(s,runId);}).join('');
   run.innerHTML=h; rtfBody.insertBefore(run,rtfBody.firstChild);
   var runs=rtfBody.querySelectorAll('.rtf-run'); for(var k=8;k<runs.length;k++) runs[k].remove();
   var n=document.getElementById('rtfN'); n.textContent=rtfRuns; rtfTog.classList.add('has');
   rtfBody.scrollTop=0;
   return runId;}
-function rtfFocus(cardId){
-  var el=document.getElementById(cardId);
+function rtfFocus(id){
+  var el=document.getElementById(id);
   if(!rtf.classList.contains('open')) rtfOpen();
   if(!el) return;
-  el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});
+  var run=el.closest('details'); if(run&&!run.open) run.open=true;
+  var nav=run&&run.querySelector('.rtf-nav'), off=(nav&&el.classList.contains('rs')?nav.offsetHeight:0)+6;
+  rtfBody.scrollTop+=el.getBoundingClientRect().top-rtfBody.getBoundingClientRect().top-off;
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');}
+rtfBody.addEventListener('click',function(e){
+  var go=e.target.closest&&e.target.closest('[data-go]'); if(go){e.preventDefault();rtfFocus(go.getAttribute('data-go'));return;}
+  var f=e.target.closest&&e.target.closest('.rs-f button'); if(f){var sec=f.closest('.rs'),list=sec.querySelector('.tr-list');list.setAttribute('data-f',f.getAttribute('data-f'));
+    [].forEach.call(sec.querySelectorAll('.rs-f button'),function(b){b.classList.toggle('on',b===f);});}});
 msgs.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.srcchip');if(b){e.preventDefault();rtfFocus(b.getAttribute('data-card'));}});
-function srcRow(m,runId,cards,label){
-  if(!runId||!cards.length) return;
-  var d=document.createElement('div'); d.className='srcrow';
-  d.innerHTML='<span class="lbl">'+esc(label||'Live sources in the Runtime Field:')+'</span>'+cards.map(function(c){return '<button type="button" class="srcchip" data-card="rtf-'+runId+'-'+c.id+'">'+esc(c.src)+' \u00b7 '+c.items.length+'</button>';}).join('');
-  m.appendChild(d);}
+
+/* chat answer pieces */
+function linkRow(data){
+  var L=[];
+  if(data.wiki) L.push([data.wiki.url,'Wikipedia']);
+  var mp=Core.sec(data,'medlineplus'); if(mp) L.push([mp.url,'MedlinePlus']);
+  if(data.orpha) L.push([data.orpha.url,'Orphanet \u00b7 ORPHA:'+data.orpha.code]);
+  var fd=Core.sec(data,'openfda'); if(fd) L.push([fd.url,'DailyMed label']);
+  var tr=Core.sec(data,'trials'); if(tr) L.push([tr.more.url,'ClinicalTrials.gov']);
+  var pm=Core.sec(data,'pubmed'); if(pm) L.push([pm.more.url,'PubMed']);
+  if(!L.length) return '';
+  return '<div class="linkrow">'+L.map(function(x){return A(x[0],esc(x[1])+' <span aria-hidden="true">\u2197</span>','lbtn');}).join('')+'</div>';}
+function chipRow(data,runId){
+  if(!runId||!data.sections.length) return '';
+  return '<div class="srcrow"><span class="lbl">In Aisha\'s Runtime Field:</span>'+data.sections.map(function(s){return '<button type="button" class="srcchip" data-card="rtf-'+runId+'-'+s.id+'">'+esc(secTitle(s))+(secCount(s)?' \u00b7 '+fmtN(s.total):'')+'</button>';}).join('')+'</div>';}
+function kbNotes(c){
+  if(!c) return '';
+  var f=[['Gene',c.gene],['Inheritance',c.inherit],['Usual onset',c.onset],['Treatment',c.status]].filter(function(x){return x[1];});
+  return '<div class="kbn"><div class="kbn-h">NAHL verified notes \u00b7 '+esc(c.name)+'</div><dl>'+f.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'</dl>'+
+    (c.pk?'<p><b>In Pakistan:</b> '+esc(c.pk)+'</p>':'')+(c.signs?'<p><b>Common signs:</b> '+esc(c.signs)+'</p>':'')+'</div>';}
 function kbContext(hits){return hits.length?'NAHL LIBRARY:\n'+hits.map(function(h){return '['+h.name+'] What: '+h.what+' Signs: '+h.signs+' Treatment: '+h.status+'. Pakistan: '+h.pk;}).join('\n'):'';}
 
 /* ---------- answering ---------- */
@@ -1910,7 +2085,6 @@ async function ask(text){
     bot({cls:'crisis',text:"I'm so sorry you're carrying this, and I'm glad you reached out. I can't help with this safely, but you deserve support from a real person right now - please contact a doctor, someone you trust, or local emergency services."+ex});return;}
   if(g==='advice'){bot({text:"I can't recommend medicines, doses or treatments - that must come from a qualified doctor who knows the full picture. I can explain a condition in general terms or help you find a specialist. Would that help?"});return;}
   const hits=NAHL.retrieve(text);
-  const cites=hits.flatMap(h=>h.src).filter((s,i,a)=>a.findIndex(x=>x[0]===s[0])===i);
   const local=NAHL.offline(text);
   const r=Core.route(text);
   const live=Core.needsLive(text,r,local.kind);
@@ -1923,47 +2097,58 @@ async function ask(text){
     if(live){
       nectarSet('Searching trusted medical sources\u2026');
       data=await Core.gather(text,(hits[0]&&(local.kind==='hit'||r!=='condition'))?hits[0].name:null);
-      if(data.cards.length){runId=rtfAdd(text,data,useAI?'Global mode':'Local mode');if(rtfIsWide())rtfSync();}
+      if(data.sections.length){runId=rtfAdd(text,data,useAI?'Global mode':'Local mode');if(rtfIsWide())rtfSync();}
     }
     if(useAI){
-      nectarSet(data&&data.cards.length?'Distilling '+data.cards.length+' sources into an answer\u2026':'Distilling the findings\u2026');
-      var facts=[kbContext(hits),data?Core.factsText(data.cards):''].filter(Boolean).join('\n\n');
+      nectarSet('Distilling the findings\u2026');
+      var facts=[kbContext(hits),data?Core.factsText(data):''].filter(Boolean).join('\n\n');
       try{
         var ai=await Core.write(getKey(),text,facts);
         nectarStop();
-        var m=bot({text:''}); m.innerHTML=renderRich(ai.text);
-        if(data) srcRow(m,runId,data.cards,'Details in the Runtime Field:');
-        if(cites.length){var c=document.createElement('div');c.className='cites';c.innerHTML='NAHL sources: '+cites.map(function(s){return esc(s[0])+'<span class="c">'+esc(s[1])+'</span>';}).join(' ');m.appendChild(c);}
-        var by=document.createElement('div');by.className='aiby';by.textContent='Written by Gemini ('+ai.model+')'+(data&&data.cards.length?' from '+data.cards.length+' live source'+(data.cards.length===1?'':'s'):'')+'.';m.appendChild(by);
-        var dd=document.createElement('div');dd.className='dis';dd.textContent=DIS;m.appendChild(dd);
+        var m=bot({text:'',cls:'rich'});
+        m.innerHTML='<div class="ab-h">AISHA \u00b7 written with Gemini</div><div class="ab-body">'+renderRich(ai.text)+'</div>'+(data?linkRow(data)+chipRow(data,runId):'')+
+          '<div class="aiby">Gemini ('+esc(ai.model)+')'+(data&&data.sections.length?' using '+data.sections.length+' live source'+(data.sections.length===1?'':'s'):'')+(hits.length?' and NAHL\'s library':'')+'.</div><div class="dis">'+esc(DIS)+'</div>';
         showStart(m);return;
       }catch(e){
-        if(e&&e.keyRejected){addNotice("Google rejected the Gemini key on this device. AISHA is answering from NAHL's library and live data instead - re-enter the key with 'Enable Global mode' to try again.");}
-        else{addNotice("Gemini is busy or unavailable right now, so AISHA answered from NAHL's library and live data. It will try Gemini again on your next question.");}
+        if(e&&e.keyRejected){addNotice("Google rejected the Gemini key on this device. AISHA is answering from trusted sources and NAHL's library instead - re-enter the key with 'Enable Global mode' to try again.");}
+        else{addNotice("Gemini is busy or unavailable right now, so AISHA answered from trusted sources and NAHL's library. It will try Gemini again on your next question.");}
       }
     }
   }catch(e){ /* never leave the visitor without an answer */ }
   nectarStop();
-  showStart(answerLocal(text,local,data,runId,r,cites));
+  showStart(answerLocal(text,local,data,runId,r));
 }
-function answerLocal(text,local,data,runId,r,cites){
-  var cards=(data&&data.cards)||[];
-  var keepLocal=local.kind!=='nomatch'&&(r==='condition'||!cards.length);
-  if(keepLocal){
-    var m=bot(local);
-    if(cards.length) srcRow(m,runId,cards,'I also found live information - see the Runtime Field:');
-    return m;}
-  if(!cards.length){
-    return bot(r==='weather'?{text:"I couldn't reach the live weather service just now. Please try again in a moment, or tell me the city name, e.g. 'weather in Lahore'."}:local);}
-  var m2=bot({text:''});
-  var INTRO={weather:"Here's the latest forecast:",trials:"Here are the most recently updated clinical trials I found:",research:"Here is the latest published research I found:",drug:"Here is what the official medicine label says:"};
-  var intro=INTRO[r]||"I don't have a verified NAHL page on that yet, but here is what trusted live sources show:";
-  if(local.kind==='hit'&&local.hitName) intro+=' (NAHL also has a verified page on '+local.hitName+' in the Conditions table.)';
-  var tops=[]; cards.forEach(function(c){c.items.slice(0,c.id==='weather'?4:2).forEach(function(i){tops.push({c:c,i:i});});});
-  m2.innerHTML=esc(intro)+'<ul class="tops">'+tops.slice(0,6).map(function(x){return '<li>'+(x.i.url?'<a href="'+esc(x.i.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.i.text)+'</a>':esc(x.i.text))+' <span class="mt">('+esc(x.c.src)+')</span></li>';}).join('')+'</ul>';
-  srcRow(m2,runId,cards,'All findings in the Runtime Field:');
-  if(r!=='weather'){var dd=document.createElement('div');dd.className='dis';dd.textContent=DIS;m2.appendChild(dd);}
-  return m2;}
+function answerLocal(text,local,data,runId,r){
+  var hit=local.kind==='hit'?local.hit:null;
+  var has=data&&(data.wiki||data.sections.length);
+  if(!has){ return bot(r==='weather'?{text:"I couldn't reach the live weather service just now. Please try again in a moment, or tell me the city name, e.g. 'weather in Lahore'."}:local); }
+  if(r==='weather'){var wx=Core.sec(data,'weather'),mw=bot({text:'',cls:'rich'});
+    mw.innerHTML='<div class="ab-h">Weather \u00b7 '+esc(wx.place)+'</div><div class="ab-body">Now: '+esc(wx.now)+'.</div>'+chipRow(data,runId);return mw;}
+  var tr=Core.sec(data,'trials'), pm=Core.sec(data,'pubmed'), fd=Core.sec(data,'openfda'), mp=Core.sec(data,'medlineplus');
+  var head='',body='';
+  if(r==='trials'&&tr){
+    var open=tr.items.filter(function(i){return i.group==='open';});
+    head='Clinical trials \u00b7 '+esc(data.term);
+    body='<p>ClinicalTrials.gov lists <b>'+fmtN(tr.total)+'</b> stud'+(tr.total===1?'y':'ies')+' for '+esc(data.term)+(open.length?'; <b>'+open.length+'</b> of the '+tr.items.length+' most recently updated are open to new participants.':'; none of the most recently updated ones are recruiting right now.')+'</p>'+
+      '<ul class="tops">'+(open.length?open:tr.items).slice(0,4).map(function(i){return '<li>'+A(i.url,esc(i.title))+' <span class="mt">'+esc(i.nct+(i.phase?' \u00b7 '+i.phase:'')+(i.countries.length?' \u00b7 '+i.countries.slice(0,3).join(', '):''))+'</span></li>';}).join('')+'</ul>'+
+      '<p class="soft">Joining a trial is a decision to make with your specialist - the trial team decides who is eligible.</p>';
+  } else if(r==='research'&&pm){
+    head='Latest research \u00b7 '+esc(data.term);
+    body='<p>PubMed holds <b>'+fmtN(pm.total)+'</b> publication'+(pm.total===1?'':'s')+' on '+esc(data.term)+'. The newest:</p><ul class="tops">'+pm.items.slice(0,4).map(function(i){return '<li>'+A(i.url,esc(i.title))+' <span class="mt">'+esc(i.journal+' \u00b7 '+i.date)+'</span></li>';}).join('')+'</ul>';
+  } else if(r==='drug'&&fd){
+    head='Medicine \u00b7 '+esc(fd.name);
+    body='<p>'+esc((fd.parts[0]||['',''])[1].slice(0,420))+((fd.parts[0]||['',''])[1].length>420?'\u2026':'')+'</p><p class="soft">From the official US label. The full label is in the Runtime Field. Never start, stop or change a medicine without your doctor.</p>';
+  } else {
+    var w=data.wiki;
+    if(w){head='Summary \u00b7 '+esc(w.title);body='<p>'+esc(w.extract)+'</p><div class="attr">Summary from Wikipedia'+(w.desc?' \u00b7 '+esc(w.desc):'')+'</div>';}
+    else if(hit){head=esc(hit.name);body='<p>'+esc(hit.what)+'</p>';}
+    else if(mp){var d=mp.secs[0];head='Summary \u00b7 '+esc(mp.title);body='<p>'+esc(d.paras[0]||'')+'</p><div class="attr">From MedlinePlus Genetics</div>';}
+    else {return bot(local);}
+    if(!hit&&local.kind==='nomatch') body+='<p class="soft">NAHL does not have a verified page on this yet - please check these sources with your doctor.</p>';
+  }
+  var m=bot({text:'',cls:'rich'});
+  m.innerHTML='<div class="ab-h">'+head+'</div><div class="ab-body">'+body+'</div>'+linkRow(data)+chipRow(data,runId)+kbNotes(hit)+'<div class="dis">'+esc(DIS)+'</div>';
+  return m;}
 function send(){const t=input.value.trim();if(!t)return;input.value='';ask(t);}
 
 /* ---------- canvas ---------- */

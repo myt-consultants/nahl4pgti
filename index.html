@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>NAHL - National Awareness for Hereditary Limitations | Rare genetic disease support</title>
 <meta name="description" content="NAHL (National Awareness for Hereditary Limitations) is a free, parent-led resource for families facing rare genetic diseases in Pakistan and beyond - plain-language guidance on diagnosis, conditions, caregiver rights, finding expert care, and 100 answers to the questions worried parents ask.">
 <meta name="theme-color" content="#080C12">
@@ -614,11 +614,39 @@
   .m .aiby{margin-top:8px;font-family:var(--mono);font-size:10px;color:var(--faint);}
   .m.bot a{color:var(--teal);}
   .m.rich .ab-body{line-height:1.6;}
+  /* ---- condensed / mobile: AISHA + Field share one sheet with tabs ---- */
+  .sheet-tabs{display:none;}
+  .msgs,.rtf-body{overscroll-behavior:contain;}
   @media (max-width:1099px){
-    .rtf{right:22px;width:min(460px,95vw);z-index:101;}
-    .rtf-back{display:flex;} .rtf-x{display:none;}
+    .sheet-tabs.open{display:flex;align-items:stretch;gap:4px;position:fixed;z-index:102;right:22px;width:min(460px,95vw);top:var(--sheet-top,80px);height:48px;padding:6px 6px 0;background:var(--surface);border:1px solid var(--line2);border-bottom:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -18px 50px -30px rgba(0,0,0,.8);}
+    .sheet-tabs button.tb{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font:600 13.5px var(--sans);border-radius:12px 12px 0 0;transition:color .2s,background .2s,border-color .2s;}
+    .sheet-tabs button.tb .hex{width:22px;height:22px;font-size:10.5px;flex:none;}
+    .sheet-tabs button.tb.on{color:var(--ink);background:rgba(52,227,196,.07);border-bottom-color:var(--teal);}
+    .sheet-tabs button.tb[data-t="field"].on{border-bottom-color:var(--honey);background:rgba(246,181,60,.07);}
+    .tb-n{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--line2);color:var(--ink);font:700 10px/18px var(--mono);display:none;}
+    .tb-n.has{display:inline-block;} .sheet-tabs button.tb.new .tb-n{background:var(--honey);color:#241800;animation:tbpulse 1.4s ease-in-out 3;}
+    @keyframes tbpulse{0%,100%{box-shadow:0 0 0 0 rgba(246,181,60,.6)}50%{box-shadow:0 0 0 6px rgba(246,181,60,0)}}
+    .sheet-tabs .tb-x{flex:none;width:40px;background:none;border:none;color:var(--muted);display:flex;align-items:center;justify-content:center;margin-bottom:6px;border-radius:10px;}
+    .sheet-tabs .tb-x svg{width:18px;height:18px;} .sheet-tabs .tb-x:hover{color:var(--ink);background:var(--bg2);}
+    .panel,.rtf{top:calc(var(--sheet-top,80px) + 48px);bottom:22px;height:auto;right:22px;width:min(460px,95vw);border-radius:0 0 20px 20px;border-top:none;}
+    .rtf{z-index:101;} .rtf.open{animation:sheetin .18s ease;}
+    @keyframes sheetin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .rtf-h,.rtf-tog,.ph .x,.ph>.hex{display:none;}
+    .ph{padding:9px 16px;}
   }
-  @media (max-width:720px){ .rtf{bottom:0;right:0;width:100vw;height:90vh;border-radius:20px 20px 0 0;} .rs{padding:14px 13px 12px;} .tr,.pb{padding-left:24px;} .tr::before,.pb::before{width:17px;} }
+  @media (max-width:720px){
+    .sheet-tabs.open{left:0;right:0;width:auto;top:var(--sheet-top,64px);border-left:none;border-right:none;border-radius:18px 18px 0 0;}
+    .panel,.rtf{left:0;right:0;width:auto;bottom:var(--kb,0px);border-left:none;border-right:none;border-radius:0;}
+    .ph{padding:9px 14px;} .ph-sub{display:none;}
+    .msgs{padding:12px 13px;}
+    .pf{padding:9px 10px calc(9px + env(safe-area-inset-bottom));} .pf .chips{flex-wrap:nowrap;overflow-x:auto;margin-bottom:8px;scrollbar-width:none;} .pf .chips::-webkit-scrollbar{display:none;} .pf .chip{flex:none;}
+    .prow input{font-size:16px;padding:10px 12px;}
+    .m.rich{max-width:100%;}
+    .rtf-body{padding:10px 10px calc(18px + env(safe-area-inset-bottom));}
+    .rs{padding:14px 13px 12px;} .tr,.pb{padding-left:24px;} .tr::before,.pb::before{width:17px;}
+    .rtf-run>summary{padding:11px 12px 11px 34px;} .rtf-run>summary::before{left:14px;}
+    .rtf-nav{padding:7px 10px 9px;}
+  }
 
   /* ---- ATTYA roadmap flowchart ---- */
   .rmap{display:flex;flex-direction:column;align-items:stretch;margin:2px 0 0;}
@@ -1447,12 +1475,17 @@
     <div class="prow"><input id="chatInput" placeholder="Ask about a condition or where to get help..." aria-label="Message" onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">Send</button></div>
   </div>
 </section>
+<div class="sheet-tabs" id="sheetTabs" role="tablist" aria-label="AISHA views">
+  <button type="button" role="tab" class="tb on" data-t="chat" id="tabChat" aria-selected="true" onclick="sheetTab('chat')"><span class="hex">A</span>AISHA</button>
+  <button type="button" role="tab" class="tb" data-t="field" id="tabField" aria-selected="false" onclick="sheetTab('field')">Runtime Field <span class="tb-n" id="tabN">0</span></button>
+  <button type="button" class="tb-x" onclick="closeChat()" aria-label="Close AISHA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
 <section class="rtf" id="rtf" aria-label="Aisha's Runtime Field">
   <div class="rtf-h"><span class="hex" style="width:30px;height:30px;font-size:13px;">F</span>
     <div class="rtf-ht"><div class="ti">Aisha's Runtime Field</div><div class="rtf-sub">Detailed overview Â· clinical trials Â· publications - linked to AISHA's answers</div></div>
     <button class="rtf-back" type="button" onclick="rtfClose()" aria-label="Back to AISHA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg><span>AISHA</span></button>
     <button class="rtf-x" type="button" onclick="rtfHide()" aria-label="Hide Runtime Field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="rtf-body" id="rtfBody"><div class="rtf-empty" id="rtfEmpty"><strong>Nothing here yet.</strong> Ask AISHA about a condition, clinical trials, the latest research or a medicine. AISHA gives you a short summary in the chat; the full details appear here - a plain-language overview from MedlinePlus Genetics, every related clinical trial, and the latest publications from PubMed.</div></div>
+  <div class="rtf-body" id="rtfBody" role="tabpanel" aria-label="Runtime Field results"><div class="rtf-empty" id="rtfEmpty"><strong>Nothing here yet.</strong> Ask AISHA about a condition, clinical trials, the latest research or a medicine. AISHA gives you a short summary in the chat; the full details appear here - a plain-language overview from MedlinePlus Genetics, every related clinical trial, and the latest publications from PubMed.</div></div>
 </section>
 
 <script>
@@ -1473,7 +1506,7 @@ function getKey(){ try{ return (localStorage.getItem('nahl_gk')||CONFIG.geminiKe
 function globalEligible(){ try{ if(sessionStorage.getItem('nahl_gses')!=='1') return false; var c=localStorage.getItem('nahl_gcode'); return !!(c && GCODE.test(c)); }catch(e){ return false; } }
 
 /* ---------- access gate ---------- */
-try{console.log('%cProject NAHL â€” build mytnahl-v5 (summary chat + vertical runtime field)','color:#34E3C4;font-weight:700');}catch(e){}
+try{console.log('%cProject NAHL â€” build mytnahl-v6 (mobile tabbed sheet)','color:#34E3C4;font-weight:700');}catch(e){}
 function tryUnlock(){
   var el=document.getElementById('codeIn'); var v=((el&&el.value)||'').trim().toUpperCase();
   if(ACCESS.test(v) || EXTRA.has(v) || isGlobalCode(v)){
@@ -1986,15 +2019,32 @@ const rtf=document.getElementById('rtf'),rtfBody=document.getElementById('rtfBod
 var rtfRuns=0, rtfUserHidden=false;
 const RTF_WIDE=window.matchMedia('(min-width:1100px)');
 function rtfIsWide(){return RTF_WIDE.matches;}
+const sheetTabs=document.getElementById('sheetTabs'),tabChat=document.getElementById('tabChat'),tabField=document.getElementById('tabField'),navEl=document.querySelector('nav');
+function sheetLayout(){                              /* condensed screens: keep the site header visible, fit the sheet to the visible screen */
+  var root=document.documentElement.style, navH=navEl?Math.round(navEl.getBoundingClientRect().height):64, vh=window.innerHeight;
+  var top=window.innerWidth<=720?navH:Math.max(navH+12,vh-22-48-720);
+  root.setProperty('--sheet-top',top+'px');
+  var vv=window.visualViewport, kb=0;
+  if(vv&&window.innerWidth<=720) kb=Math.max(0,Math.round(vh-vv.height-vv.offsetTop));
+  root.setProperty('--kb',(kb>60?kb:0)+'px');}
 function rtfSync(){
   var open=panel.classList.contains('open');
   if(rtfIsWide()){ rtf.classList.toggle('open',open&&!rtfUserHidden); }
   else if(!open){ rtf.classList.remove('open'); }
-  rtfTog.classList.toggle('on',rtf.classList.contains('open'));
-  rtfTog.setAttribute('aria-label',rtf.classList.contains('open')?"Hide Aisha's Runtime Field":"Show Aisha's Runtime Field");}
+  var f=rtf.classList.contains('open');
+  rtfTog.classList.toggle('on',f);
+  rtfTog.setAttribute('aria-label',f?"Hide Aisha's Runtime Field":"Show Aisha's Runtime Field");
+  sheetTabs.classList.toggle('open',open&&!rtfIsWide());
+  tabChat.classList.toggle('on',!f); tabField.classList.toggle('on',f);
+  tabChat.setAttribute('aria-selected',String(!f)); tabField.setAttribute('aria-selected',String(f));
+  if(f) tabField.classList.remove('new');
+  if(open&&!rtfIsWide()) sheetLayout();}
+function sheetTab(t){ if(t==='field') rtfOpen(); else rtfClose(); }
+window.addEventListener('resize',function(){if(panel.classList.contains('open'))rtfSync();});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',function(){if(panel.classList.contains('open')&&!rtfIsWide())sheetLayout();});}
 function rtfOpen(){rtfUserHidden=false;rtf.classList.add('open');rtfSync();}
 function rtfHide(){rtfUserHidden=true;rtf.classList.remove('open');rtfSync();}
-function rtfClose(){rtf.classList.remove('open');rtfSync();if(!rtfIsWide())input.focus();}
+function rtfClose(){rtf.classList.remove('open');rtfSync();}
 function rtfToggle(){if(rtf.classList.contains('open'))rtfHide();else rtfOpen();}
 if(RTF_WIDE.addEventListener)RTF_WIDE.addEventListener('change',rtfSync);else if(RTF_WIDE.addListener)RTF_WIDE.addListener(rtfSync);
 
@@ -2040,6 +2090,8 @@ function rtfAdd(question,data,modeLabel){
   run.innerHTML=h; rtfBody.insertBefore(run,rtfBody.firstChild);
   var runs=rtfBody.querySelectorAll('.rtf-run'); for(var k=8;k<runs.length;k++) runs[k].remove();
   var n=document.getElementById('rtfN'); n.textContent=rtfRuns; rtfTog.classList.add('has');
+  var tn=document.getElementById('tabN'); tn.textContent=rtfRuns; tn.classList.add('has');
+  if(!rtfIsWide()&&!rtf.classList.contains('open')){tabField.classList.remove('new');void tabField.offsetWidth;tabField.classList.add('new');}
   rtfBody.scrollTop=0;
   return runId;}
 function rtfFocus(id){
